@@ -54,3 +54,17 @@ func (s *Server) InstallInventory() {
 	s.Details("clients", "clients.json")
 	s.List(SitePath("wans"), "wans.json")
 }
+
+// SparseDeviceID is a device that has statistics with no values.
+const SparseDeviceID = "d0000000-0000-4000-8000-000000000004"
+
+// InstallStatistics registers the latest-statistics fixture of each device.
+func (s *Server) InstallStatistics() {
+	var stats map[string]json.RawMessage
+	if err := json.Unmarshal(Load(s.t, "statistics.json"), &stats); err != nil {
+		s.t.Fatalf("fixture statistics.json: %v", err)
+	}
+	for id, body := range stats {
+		s.JSON(SitePath("devices", id, "statistics", "latest"), http.StatusOK, body)
+	}
+}

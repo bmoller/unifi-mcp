@@ -183,14 +183,14 @@ switch, and an access point; confirm that absent statistics are omitted.
 
 ### Tests for User Story 3
 
-- [ ] T061 [P] [US3] Create statistics fixtures in `internal/testutil/fakeunifi/testdata/` for a gateway, a switch, an access point with radios, and a device with missing statistics
-- [ ] T062 [P] [US3] Write tests in `internal/tools/statistics_test.go`: all fields returned when present; absent fields omitted and not zero; radio retry data for access points; `not_found` for an unknown device; contract checks
+- [X] T061 [P] [US3] Create statistics fixtures in `internal/testutil/fakeunifi/testdata/` for a gateway, a switch, an access point with radios, and a device with missing statistics
+- [X] T062 [P] [US3] Write tests in `internal/tools/statistics_test.go`: all fields returned when present; absent fields omitted and not zero; radio retry data for access points; `not_found` for an unknown device; contract checks
 
 ### Implementation for User Story 3
 
-- [ ] T063 [US3] Implement `internal/unifi/statistics.go`: type with pointer fields for `data-model.md Device statistics.uptimeSec`, `Device statistics.cpuUtilizationPct`, `Device statistics.memoryUtilizationPct`, `Device statistics.loadAverage1Min`, `Device statistics.loadAverage5Min`, `Device statistics.loadAverage15Min`, `Device statistics.lastHeartbeatAt`, `Device statistics.nextHeartbeatAt`, `Device statistics.uplinkTxRateBps`, `Device statistics.uplinkRxRateBps`, `Device statistics.radios`; `GetDeviceStatistics`; tests in `internal/unifi/statistics_test.go`
-- [ ] T064 [US3] Implement `internal/tools/statistics.go`: `get_device_statistics` with `data-model.md Device statistics.deviceId` from the argument (depends on T062, T063)
-- [ ] T065 [US3] Register `get_device_statistics` in `internal/tools/server.go` and add it to the table in `internal/tools/security_test.go` (depends on T064)
+- [X] T063 [US3] Implement `internal/unifi/statistics.go`: type with pointer fields for `data-model.md Device statistics.uptimeSec`, `Device statistics.cpuUtilizationPct`, `Device statistics.memoryUtilizationPct`, `Device statistics.loadAverage1Min`, `Device statistics.loadAverage5Min`, `Device statistics.loadAverage15Min`, `Device statistics.lastHeartbeatAt`, `Device statistics.nextHeartbeatAt`, `Device statistics.uplinkTxRateBps`, `Device statistics.uplinkRxRateBps`, `Device statistics.radios`; `GetDeviceStatistics`; tests in `internal/unifi/statistics_test.go`
+- [X] T064 [US3] Implement `internal/tools/statistics.go`: `get_device_statistics` with `data-model.md Device statistics.deviceId` from the argument (depends on T062, T063)
+- [X] T065 [US3] Register `get_device_statistics` in `internal/tools/server.go` and add it to the table in `internal/tools/security_test.go` (depends on T064)
 
 **Checkpoint**: All 19 tools pass the security table test.
 

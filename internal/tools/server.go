@@ -41,4 +41,5 @@ func registerAll(s *mcp.Server, d *Deps) {
 	registerDNS(s, d)
 	registerVPN(s, d)
 	registerWANs(s, d)
+	registerStatistics(s, d)
 }
