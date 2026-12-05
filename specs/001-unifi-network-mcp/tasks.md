@@ -207,7 +207,7 @@ switch, and an access point; confirm that absent statistics are omitted.
 - [X] T070 Review all tool descriptions in `internal/tools/*.go` and package comments in `internal/*/doc.go` for constitution Principle IV (brief, no restated code, no history)
 - [X] T071 Run a focused security review of the branch (`/security-review`) covering secret handling, TLS pinning, the setup command, and read-only enforcement; fix findings and record the result in `specs/001-unifi-network-mcp/checklists/security-review.md` (constitution § Security Requirements)
 - [X] T072 Run `make check` (`Makefile`) and fix every lint, coverage (≥ 90%), and `govulncheck` finding across the repository
-- [ ] T073 Operator validation: run quickstart.md § 3 against the console, including the SC-001 questions, the 20-item spot check (SC-006), the negative checks, and the setup time (SC-008); record results in `specs/001-unifi-network-mcp/checklists/validation.md`
+- [X] T073 Operator validation: run quickstart.md § 3 against the console, including the SC-001 questions, the 20-item spot check (SC-006), the negative checks, and the setup time (SC-008); record results in `specs/001-unifi-network-mcp/checklists/validation.md`
 
 ---
 

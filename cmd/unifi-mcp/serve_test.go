@@ -32,18 +32,24 @@ func TestServeStartupFailures(t *testing.T) {
 	if err := os.Chmod(loose, 0o644); err != nil {
 		t.Fatal(err)
 	}
+	invalid := filepath.Join(t.TempDir(), "invalid.json")
+	if err := os.WriteFile(invalid, []byte("{"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	cases := []struct {
 		name    string
 		path    string
 		openErr error
 		getErr  error
-		want    string
+		want    []string
+		notWant string
 	}{
-		{"missing file", filepath.Join(t.TempDir(), "none.json"), nil, nil, "not found"},
-		{"loose permissions", loose, nil, nil, "0600"},
-		{"no provider", good, secret.ErrNoProvider, nil, "Secret Service"},
-		{"locked", good, nil, secret.ErrLocked, "locked"},
-		{"no key", good, nil, secret.ErrNotFound, "setup"},
+		{"missing file", filepath.Join(t.TempDir(), "none.json"), nil, nil, []string{"not found", "unifi-mcp setup"}, ""},
+		{"invalid file", invalid, nil, nil, []string{"invalid configuration", "unifi-mcp setup"}, ""},
+		{"loose permissions", loose, nil, nil, []string{"0600", "chmod 600"}, "setup"},
+		{"no provider", good, secret.ErrNoProvider, nil, []string{"Secret Service"}, ""},
+		{"locked", good, nil, secret.ErrLocked, []string{"locked"}, ""},
+		{"no key", good, nil, secret.ErrNotFound, []string{"setup"}, ""},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -53,8 +59,13 @@ func TestServeStartupFailures(t *testing.T) {
 			if code := ta.run([]string{"-c", tc.path, "serve"}); code != exitFailure {
 				t.Fatalf("exit %d", code)
 			}
-			if !strings.Contains(ta.errOut.String(), tc.want) {
-				t.Fatalf("stderr lacks %q: %s", tc.want, ta.errOut)
+			for _, w := range tc.want {
+				if !strings.Contains(ta.errOut.String(), w) {
+					t.Fatalf("stderr lacks %q: %s", w, ta.errOut)
+				}
+			}
+			if tc.notWant != "" && strings.Contains(ta.errOut.String(), tc.notWant) {
+				t.Fatalf("stderr contains %q: %s", tc.notWant, ta.errOut)
 			}
 			if ta.out.Len() != 0 {
 				t.Fatalf("standard output used: %q", ta.out)

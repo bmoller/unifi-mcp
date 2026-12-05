@@ -87,7 +87,21 @@ Review the fixture diff before you commit it.
 9. Negative checks:
    - Lock the secret store and start a new agent session. Expected: `serve` exits 1 with a
      message that tells you to unlock the store (contracts/cli.md, `serve` step 2). The MCP client
-     shows the server as failed.
+     shows the server as failed. Lock the collection through the Secret Service API. On KDE
+     Plasma, closing the wallet through the KWallet API does not lock the collection that
+     ksecretd serves:
+
+     ```bash
+     coll=$(busctl --user call org.freedesktop.secrets /org/freedesktop/secrets \
+       org.freedesktop.Secret.Service ReadAlias s default | cut -d'"' -f2)
+     busctl --user call org.freedesktop.secrets /org/freedesktop/secrets \
+       org.freedesktop.Secret.Service Lock ao 1 "$coll"
+     busctl --user get-property org.freedesktop.secrets "$coll" \
+       org.freedesktop.Secret.Collection Locked   # expect: b true
+     ```
+
+     To unlock, run `secret-tool search --unlock application unifi-mcp > /dev/null` and enter the
+     password in the prompt.
    - Edit `pins` in the configuration to a wrong value. Expected: a `connection` error that shows
      the expected and presented fingerprints.
    - `chmod 644` the configuration file. Expected: `serve` exits 1 with a permission message.

@@ -52,7 +52,7 @@ func (a *app) serve(configPath string, args []string) int {
 
 	cfg, err := config.Load(configPath)
 	if err != nil {
-		logger.Error("cannot load the configuration; run 'unifi-mcp setup'", "error", err)
+		logger.Error(loadConfigMessage(err), "error", err)
 		return exitFailure
 	}
 	pins, err := cfg.ParsedPins()
@@ -90,4 +90,17 @@ func (a *app) serve(configPath string, args []string) int {
 		return exitFailure
 	}
 	return exitOK
+}
+
+// loadConfigMessage returns the log message for a configuration load error. Setup can repair a
+// missing or invalid file, but not wrong permissions, so only those errors refer to setup.
+func loadConfigMessage(err error) string {
+	switch {
+	case errors.Is(err, config.ErrPermissions):
+		return "cannot load the configuration; make the file owned by you with mode 0600 (chmod 600)"
+	case errors.Is(err, config.ErrNotFound), errors.Is(err, config.ErrInvalid):
+		return "cannot load the configuration; run 'unifi-mcp setup'"
+	default:
+		return "cannot load the configuration"
+	}
 }
