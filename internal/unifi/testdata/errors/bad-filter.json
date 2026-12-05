@@ -1,0 +1,1 @@
+{"case":"bad-filter","request":"GET /v1/sites/{siteId}/devices?filter=name.bogus(x)","source":"hand-written; replace with make probe","httpStatus":400,"body":{"statusCode":"400","statusName":"BAD_REQUEST","code":"api.request.invalid-filter","message":"Invalid filter","timestamp":"2000-01-01T00:00:00Z","requestPath":"/scrubbed","requestId":"00000000-0000-0000-0000-000000000000"}}

@@ -1,0 +1,1 @@
+{"case":"unknown-uuid","request":"GET /v1/sites/{siteId}/devices/{random}","source":"hand-written; replace with make probe","httpStatus":404,"body":{"statusCode":404,"statusName":"NOT_FOUND","code":"api.resource.not-found","message":"Not found","timestamp":"2000-01-01T00:00:00Z","requestPath":"/scrubbed","requestId":"00000000-0000-0000-0000-000000000000"}}
