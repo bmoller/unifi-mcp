@@ -157,9 +157,13 @@ Each item records a decision, the rationale, and the alternatives that were cons
   | 401, or `code` starts with `api.authentication.` | `authentication` |
   | 403 | `authorization` |
   | 400 or 422 | `validation` |
-  | 404 | `not_found`, or `unsupported` when the API version is older than 11.0.104 |
+  | 404 | `not_found`, or `unsupported` when the API version is older than 11.0.104 (see below) |
   | 429, 5xx, body not valid JSON, failed response validation | `controller_error` |
 
+- **Version check for `unsupported`**: On a 404 from a list endpoint, the client reads
+  `GET /v1/info` once, caches `applicationVersion` for the session, and returns `unsupported` when
+  the version is older than 11.0.104. The server does not read the version at start-up, so `serve`
+  starts also when the controller is not reachable.
 - **Rationale**:
   - The example from the operator returns `statusCode: 400` with `statusName: "UNAUTHORIZED"`, so
     the controller fields can disagree with each other. The HTTP status and `code` are the most
@@ -208,7 +212,8 @@ Each item records a decision, the rationale, and the alternatives that were cons
 ## R13. Site selection
 
 - **Decision**: The setup command lists sites (`GET /v1/sites`). It selects the only site
-  automatically, or asks the operator to select one when there are more. `--site` accepts a site
+  automatically, or asks the operator to select one when there are more. The site whose
+  `internalReference` is `default` is the default choice (FR-005). `--site` accepts a site
   name or `internalReference` (for example `default`). The configuration stores the site `id`
   (UUID) and the name. The server uses the stored `id` and does not resolve the site again.
 

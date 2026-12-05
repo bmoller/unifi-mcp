@@ -190,8 +190,8 @@ controller UI.
   validity dates) to the operator, and ask the operator to accept it. On acceptance, the setup
   command MUST save the fingerprint in the connection configuration. The MCP server process MUST
   NOT prompt for or accept fingerprints, so the agent cannot accept a fingerprint for the operator.
-- **FR-005**: The server MUST support selection of a UniFi site, with the default site used when no
-  site is configured.
+- **FR-005**: The setup command MUST let the operator select a UniFi site, and MUST offer the site
+  whose internal reference is `default` as the default choice. The server uses the selected site.
 - **FR-006**: The server MUST run as a local process that the agent client starts, and MUST
   communicate with the agent only through that process's standard input and output. The server
   MUST NOT open a listening network port.

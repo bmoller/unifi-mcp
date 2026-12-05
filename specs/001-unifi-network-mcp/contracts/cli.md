@@ -43,7 +43,7 @@ Interactive. Requires a terminal on standard input; otherwise exits 2 with a mes
 | Short | Long | Argument | Description |
 |---|---|---|---|
 | `-H` | `--host` | host[:port] | Controller host. Prompted when absent. |
-| `-s` | `--site` | name | Site name or internal reference. Prompted when the controller has more than one site. |
+| `-s` | `--site` | name | Site name or internal reference. Prompted when the controller has more than one site; the site with internal reference `default` is the default choice. |
 | `-p` | `--pin` | `sha256//…` | Public-key pin. Repeat for a second pin (maximum 2). When absent, the presented fingerprint is shown for acceptance. |
 | `-y` | `--yes` | — | Accept the current value for each setting that has one, without a prompt. Does not accept a new fingerprint. |
 

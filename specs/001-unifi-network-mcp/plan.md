@@ -152,6 +152,11 @@ logic, so that no package is importable from outside the module.
 - The `setup` sequence is in `cmd/unifi-mcp` as requested. Its prompts read from an `io.Reader`
   and write to an `io.Writer`, so `package main` tests can run it without a terminal.
 
+## Deferred Scope
+
+- FR-015 (client network derived from IP address and subnet, a MAY requirement): deferred by the
+  operator on 2026-12-05. No task implements it.
+
 ## Complexity Tracking
 
 No constitution violations to justify. The MCP SDK dependency is an approved exception to the
