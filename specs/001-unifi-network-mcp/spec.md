@@ -305,7 +305,10 @@ controller UI.
   key.
 - The target is a UniFi Dream Machine Pro that runs Network application version 11.0.104 or later.
   Other UniFi OS consoles may work but are not tested.
-- One controller and one site are typical. Multi-controller support is out of scope.
+- One controller and one site are typical. Multi-controller support is out of scope for this
+  release. Possible future enhancement: an operator who manages several sites on different
+  controllers configures all of them in one server, and tools take a controller selector. The
+  Secret Service item is already keyed by `host`, so each controller can keep its own API key.
 - The operator is a single trusted administrator; multi-user access control in the server is out of
   scope.
 - UniFi Protect, Access, Talk, and other UniFi OS applications are out of scope.
