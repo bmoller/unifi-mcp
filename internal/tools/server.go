@@ -31,6 +31,7 @@ func NewServer(d Deps, version string) *mcp.Server {
 }
 
 func registerAll(s *mcp.Server, d *Deps) {
-	_ = s
-	_ = d
+	registerSummary(s, d)
+	registerDevices(s, d)
+	registerClients(s, d)
 }

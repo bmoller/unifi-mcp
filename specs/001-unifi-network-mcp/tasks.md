@@ -121,21 +121,21 @@ compare with the UniFi UI (quickstart.md § 3, steps 7–8).
 
 ### Tests for User Story 1
 
-- [ ] T036 [P] [US1] Create device, client, and WAN fixtures in `internal/testutil/fakeunifi/testdata/` (device overview and detail pages, all four client types, WAN page, client count responses for `limit=0`) with canary values, from `contracts/unifi-network-api-11.0.104.json`
-- [ ] T037 [P] [US1] Write tests in `internal/tools/devices_test.go`: `list_devices` paging, `state` filter sent as `state.eq('…')`, `mac`/`ip`/`name` lookups per spec FR-011a, `truncated` above the scan limit; `get_device` detail fields and `not_found`; contract checks from contracts/mcp-tools.md § Contract tests
-- [ ] T038 [P] [US1] Write tests in `internal/tools/clients_test.go`: `list_clients` paging, `type` filter, lookups per spec FR-011a (partial name ignoring case, MAC ignoring separators and case, exact IP), flat output per client type; `get_client`; contract checks
-- [ ] T039 [P] [US1] Write tests in `internal/tools/summary_test.go`: `get_site_summary` composes info, devices, WANs, and client counts; one failed sub-request returns a tool error; fan-out concurrency is at most 4
+- [X] T036 [P] [US1] Create device, client, and WAN fixtures in `internal/testutil/fakeunifi/testdata/` (device overview and detail pages, all four client types, WAN page, client count responses for `limit=0`) with canary values, from `contracts/unifi-network-api-11.0.104.json`
+- [X] T037 [P] [US1] Write tests in `internal/tools/devices_test.go`: `list_devices` paging, `state` filter sent as `state.eq('…')`, `mac`/`ip`/`name` lookups per spec FR-011a, `truncated` above the scan limit; `get_device` detail fields and `not_found`; contract checks from contracts/mcp-tools.md § Contract tests
+- [X] T038 [P] [US1] Write tests in `internal/tools/clients_test.go`: `list_clients` paging, `type` filter, lookups per spec FR-011a (partial name ignoring case, MAC ignoring separators and case, exact IP), flat output per client type; `get_client`; contract checks
+- [X] T039 [P] [US1] Write tests in `internal/tools/summary_test.go`: `get_site_summary` composes info, devices, WANs, and client counts; one failed sub-request returns a tool error; fan-out concurrency is at most 4
 
 ### Implementation for User Story 1
 
-- [ ] T040 [P] [US1] Implement `internal/unifi/devices.go`: overview and detail types with only the fields of `data-model.md Device.id`, `Device.name`, `Device.model`, `Device.macAddress`, `Device.ipAddress`, `Device.state`, `Device.supported`, `Device.firmwareVersion`, `Device.firmwareUpdatable`, `Device.features`, `Device.uplinkDeviceId`, `Device.adoptedAt`, `Device.ports`, `Device.radios`; `validate()`; `ListDevices`, `ScanDevices`, `GetDevice`; tests in `internal/unifi/devices_test.go`
-- [ ] T041 [P] [US1] Implement `internal/unifi/clients.go`: decode the `type`-discriminated union into one flat type with `data-model.md Client.id`, `Client.type`, `Client.name`, `Client.ipAddress`, `Client.connectedAt`, `Client.accessType`, `Client.macAddress`, `Client.uplinkDeviceId` (the last two only for WIRED and WIRELESS); `validate()`; `ListClients`, `ScanClients`, `GetClient`, `CountClientsByType`; tests in `internal/unifi/clients_test.go`
-- [ ] T042 [P] [US1] Implement `internal/unifi/wans.go`: `ListWANs` with `data-model.md WAN.id`, `WAN.name`; tests in `internal/unifi/wans_test.go`
-- [ ] T043 [US1] Implement `internal/tools/lookup.go`: name, MAC, and IP matchers per the lookup rules in data-model.md § 2.4, and scan-filter-page logic that sets `data-model.md Page.truncated`, per research.md R11 (depends on T023)
-- [ ] T044 [US1] Implement `internal/tools/devices.go`: `list_devices` and `get_device` with descriptions per contracts/mcp-tools.md § Tool descriptions (depends on T037, T040, T043)
-- [ ] T045 [US1] Implement `internal/tools/clients.go`: `list_clients` and `get_client` (depends on T038, T041, T043)
-- [ ] T046 [US1] Implement `internal/tools/summary.go`: `get_site_summary` with `data-model.md Site summary.siteId`, `Site summary.siteName`, `Site summary.devicesByState`, `Site summary.devicesWithFirmwareUpdate`, `Site summary.wans`, `Site summary.clientsByType`, `Site summary.applicationVersion`, concurrency limit 4 per research.md R10 (depends on T039, T040, T041, T042)
-- [ ] T047 [US1] Register the US1 tools in `internal/tools/server.go` and add them to the table in `internal/tools/security_test.go` (depends on T044, T045, T046)
+- [X] T040 [P] [US1] Implement `internal/unifi/devices.go`: overview and detail types with only the fields of `data-model.md Device.id`, `Device.name`, `Device.model`, `Device.macAddress`, `Device.ipAddress`, `Device.state`, `Device.supported`, `Device.firmwareVersion`, `Device.firmwareUpdatable`, `Device.features`, `Device.uplinkDeviceId`, `Device.adoptedAt`, `Device.ports`, `Device.radios`; `validate()`; `ListDevices`, `ScanDevices`, `GetDevice`; tests in `internal/unifi/devices_test.go`
+- [X] T041 [P] [US1] Implement `internal/unifi/clients.go`: decode the `type`-discriminated union into one flat type with `data-model.md Client.id`, `Client.type`, `Client.name`, `Client.ipAddress`, `Client.connectedAt`, `Client.accessType`, `Client.macAddress`, `Client.uplinkDeviceId` (the last two only for WIRED and WIRELESS); `validate()`; `ListClients`, `ScanClients`, `GetClient`, `CountClientsByType`; tests in `internal/unifi/clients_test.go`
+- [X] T042 [P] [US1] Implement `internal/unifi/wans.go`: `ListWANs` with `data-model.md WAN.id`, `WAN.name`; tests in `internal/unifi/wans_test.go`
+- [X] T043 [US1] Implement `internal/tools/lookup.go`: name, MAC, and IP matchers per the lookup rules in data-model.md § 2.4, and scan-filter-page logic that sets `data-model.md Page.truncated`, per research.md R11 (depends on T023)
+- [X] T044 [US1] Implement `internal/tools/devices.go`: `list_devices` and `get_device` with descriptions per contracts/mcp-tools.md § Tool descriptions (depends on T037, T040, T043)
+- [X] T045 [US1] Implement `internal/tools/clients.go`: `list_clients` and `get_client` (depends on T038, T041, T043)
+- [X] T046 [US1] Implement `internal/tools/summary.go`: `get_site_summary` with `data-model.md Site summary.siteId`, `Site summary.siteName`, `Site summary.devicesByState`, `Site summary.devicesWithFirmwareUpdate`, `Site summary.wans`, `Site summary.clientsByType`, `Site summary.applicationVersion`, concurrency limit 4 per research.md R10 (depends on T039, T040, T041, T042)
+- [X] T047 [US1] Register the US1 tools in `internal/tools/server.go` and add them to the table in `internal/tools/security_test.go` (depends on T044, T045, T046)
 
 **Checkpoint**: The four SC-001 questions about devices and clients work against the fake
 controller. MVP complete.

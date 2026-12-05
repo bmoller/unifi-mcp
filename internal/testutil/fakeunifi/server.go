@@ -52,6 +52,8 @@ type Server struct {
 	routes  map[string]http.HandlerFunc
 	reqs    []Request
 	latency time.Duration
+
+	inFlight, maxInFlight int
 }
 
 // New starts a fake controller with routes for /v1/info and /v1/sites.
@@ -212,11 +214,19 @@ func (s *Server) Requests() []Request {
 	return append([]Request(nil), s.reqs...)
 }
 
-// ResetRequests clears the request log.
+// ResetRequests clears the request log and the in-flight maximum.
 func (s *Server) ResetRequests() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.reqs = nil
+	s.maxInFlight = 0
+}
+
+// MaxInFlight returns the largest number of requests that were in progress at the same time.
+func (s *Server) MaxInFlight() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.maxInFlight
 }
 
 func (s *Server) serve(w http.ResponseWriter, r *http.Request) {
@@ -225,7 +235,14 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request) {
 	s.reqs = append(s.reqs, Request{Method: r.Method, Path: path, Query: r.URL.Query()})
 	h, ok := s.routes[path]
 	latency := s.latency
+	s.inFlight++
+	s.maxInFlight = max(s.maxInFlight, s.inFlight)
 	s.mu.Unlock()
+	defer func() {
+		s.mu.Lock()
+		s.inFlight--
+		s.mu.Unlock()
+	}()
 	if latency > 0 {
 		time.Sleep(latency)
 	}
