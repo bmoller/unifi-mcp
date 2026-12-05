@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 
@@ -44,6 +45,37 @@ func TestWifi(t *testing.T) {
 			t.Fatal(err)
 		}
 		noCanary(t, d)
+	}
+}
+
+// TestWifiIoTFrequencies requires the derived 2.4 GHz band only for an IOT_OPTIMIZED broadcast
+// without a controller value, and requires that a controller value takes precedence.
+func TestWifiIoTFrequencies(t *testing.T) {
+	for name, tc := range map[string]struct {
+		body string
+		want []float64
+	}{
+		"iot absent":      {`{"type":"IOT_OPTIMIZED"}`, []float64{2.4}},
+		"iot empty":       {`{"type":"IOT_OPTIMIZED","broadcastingFrequenciesGHz":[]}`, []float64{2.4}},
+		"iot from api":    {`{"type":"IOT_OPTIMIZED","broadcastingFrequenciesGHz":[2.4,5]}`, []float64{2.4, 5}},
+		"standard absent": {`{"type":"STANDARD"}`, nil},
+	} {
+		t.Run(name, func(t *testing.T) {
+			var w wifiWire
+			if err := json.Unmarshal([]byte(tc.body), &w); err != nil {
+				t.Fatal(err)
+			}
+			for _, got := range [][]float64{w.overview().FrequenciesGHz, w.detail().FrequenciesGHz} {
+				if !slices.Equal(got, tc.want) {
+					t.Fatalf("frequencies %v, want %v", got, tc.want)
+				}
+			}
+		})
+	}
+	a, b := wifiWire{Type: "IOT_OPTIMIZED"}.overview(), wifiWire{Type: "IOT_OPTIMIZED"}.overview()
+	a.FrequenciesGHz[0] = 5
+	if b.FrequenciesGHz[0] != 2.4 {
+		t.Fatal("derived frequencies share a backing array")
 	}
 }
 

@@ -141,10 +141,18 @@ func (b *wifiWire) validate(w *enumWarner) error {
 	return nil
 }
 
+// iotFrequenciesGHz is the band of an IOT_OPTIMIZED broadcast. The contract does not declare
+// broadcastingFrequenciesGHz for that type, and the UniFi Network UI fixes the band to 2.4 GHz.
+// A value from the controller takes precedence.
+var iotFrequenciesGHz = []float64{2.4}
+
 func (b wifiWire) overview() WifiBroadcast {
 	out := WifiBroadcast{
 		ID: b.ID, Name: b.Name, Type: b.Type, Enabled: b.Enabled,
 		SecurityType: b.SecurityConfiguration.Type, FrequenciesGHz: b.FrequenciesGHz,
+	}
+	if b.Type == "IOT_OPTIMIZED" && len(out.FrequenciesGHz) == 0 {
+		out.FrequenciesGHz = append([]float64(nil), iotFrequenciesGHz...)
 	}
 	if b.Network != nil {
 		out.NetworkType = b.Network.Type

@@ -30,6 +30,9 @@ func TestListWifiBroadcasts(t *testing.T) {
 	if iot.Type != "IOT_OPTIMIZED" || iot.NetworkType != "SPECIFIC" || iot.NetworkID != fakeunifi.IoTNetworkID || iot.SecurityType != "WPA2_PERSONAL" {
 		t.Fatalf("iot %+v", iot)
 	}
+	if len(iot.FrequenciesGHz) != 1 || iot.FrequenciesGHz[0] != 2.4 {
+		t.Fatalf("iot frequencies %v, want derived [2.4]", iot.FrequenciesGHz)
+	}
 	home := byName["Home"]
 	if home.NetworkType != "NATIVE" || home.NetworkID != "" || len(home.FrequenciesGHz) != 2 {
 		t.Fatalf("home %+v", home)
@@ -115,6 +118,9 @@ func TestGetWifiBroadcastDetailFields(t *testing.T) {
 	}
 	if iot.ARPProxyEnabled != nil {
 		t.Fatal("STANDARD-only field set on IOT_OPTIMIZED broadcast")
+	}
+	if len(iot.FrequenciesGHz) != 1 || iot.FrequenciesGHz[0] != 2.4 {
+		t.Fatalf("iot detail frequencies %v, want derived [2.4]", iot.FrequenciesGHz)
 	}
 
 	var mixed unifi.WifiBroadcastDetail

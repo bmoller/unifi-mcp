@@ -182,7 +182,7 @@ dropped at decode time (research R8).
 | `securityType` | string | `securityConfiguration.type` (OPEN, WPA2_PERSONAL, …) |
 | `networkType` | string | `network.type` (NATIVE or SPECIFIC) |
 | `networkId` | string | `network.networkId` (SPECIFIC only) |
-| `frequenciesGHz` | array of number | `broadcastingFrequenciesGHz` |
+| `frequenciesGHz` | array of number | `broadcastingFrequenciesGHz`. The contract does not declare this field for IOT_OPTIMIZED; when it is absent for that type, derived as `[2.4]` (the UniFi Network UI fixes that type to 2.4 GHz) and marked as derived in the tool descriptions |
 | `hotspotType` | string | `hotspotConfiguration.type` (optional) |
 
 Detail-only fields (`get_wifi_broadcast`):
