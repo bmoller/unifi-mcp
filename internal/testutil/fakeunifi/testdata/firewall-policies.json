@@ -1,0 +1,358 @@
+[
+ {
+  "id": "40000000-0000-4000-8000-000000000001",
+  "enabled": true,
+  "name": "IoT to Internal block",
+  "index": 10,
+  "action": {
+   "type": "BLOCK"
+  },
+  "source": {
+   "zoneId": "30000000-0000-4000-8000-000000000002",
+   "trafficFilter": {
+    "type": "NETWORK",
+    "networkFilter": {
+     "networkIds": [
+      "10000000-0000-4000-8000-000000000002"
+     ],
+     "matchOpposite": false
+    },
+    "macAddressFilter": "AA:BB:CC:DD:EE:03"
+   }
+  },
+  "destination": {
+   "zoneId": "30000000-0000-4000-8000-000000000001",
+   "trafficFilter": {
+    "type": "IP_ADDRESS",
+    "ipAddressFilter": {
+     "type": "IP_ADDRESSES",
+     "matchOpposite": true,
+     "items": [
+      {
+       "type": "IP_ADDRESS",
+       "value": "192.168.1.10"
+      },
+      {
+       "type": "SUBNET",
+       "value": "192.168.1.0/28"
+      },
+      {
+       "type": "IP_ADDRESS_RANGE",
+       "start": "192.168.1.20",
+       "stop": "192.168.1.30"
+      }
+     ]
+    },
+    "portFilter": {
+     "type": "PORTS",
+     "matchOpposite": false,
+     "items": [
+      {
+       "type": "PORT_NUMBER",
+       "value": 443
+      },
+      {
+       "type": "PORT_NUMBER_RANGE",
+       "start": 8000,
+       "stop": 8080
+      }
+     ]
+    }
+   }
+  },
+  "ipProtocolScope": {
+   "ipVersion": "IPV4",
+   "protocolFilter": {
+    "type": "PRESET",
+    "preset": {
+     "name": "TCP_UDP"
+    }
+   }
+  },
+  "loggingEnabled": true,
+  "reportFlowEnabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "description": "Keep IoT out",
+  "connectionStateFilter": [
+   "NEW",
+   "INVALID"
+  ],
+  "ipsecFilter": "MATCH_NOT_ENCRYPTED"
+ },
+ {
+  "id": "40000000-0000-4000-8000-000000000002",
+  "enabled": true,
+  "name": "Allow web",
+  "index": 20,
+  "action": {
+   "type": "ALLOW",
+   "allowReturnTraffic": true
+  },
+  "source": {
+   "zoneId": "30000000-0000-4000-8000-000000000001",
+   "trafficFilter": {
+    "type": "MAC_ADDRESS",
+    "macAddressFilter": {
+     "macAddresses": [
+      "aa-bb-cc-dd-ee-04"
+     ]
+    }
+   }
+  },
+  "destination": {
+   "zoneId": "30000000-0000-4000-8000-000000000003",
+   "trafficFilter": {
+    "type": "DOMAIN",
+    "domainFilter": {
+     "type": "DOMAINS",
+     "domains": [
+      "example.com"
+     ]
+    },
+    "portFilter": {
+     "type": "TRAFFIC_MATCHING_LIST",
+     "matchOpposite": false,
+     "trafficMatchingListId": "90000000-0000-4000-8000-000000000001"
+    }
+   }
+  },
+  "ipProtocolScope": {
+   "ipVersion": "IPV4",
+   "protocolFilter": {
+    "type": "PRESET",
+    "preset": {
+     "name": "TCP_UDP"
+    }
+   }
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "id": "40000000-0000-4000-8000-000000000003",
+  "enabled": true,
+  "name": "Block regions",
+  "index": 30,
+  "action": {
+   "type": "REJECT"
+  },
+  "source": {
+   "zoneId": "30000000-0000-4000-8000-000000000003",
+   "trafficFilter": {
+    "type": "REGION",
+    "regionFilter": {
+     "regions": [
+      "KP",
+      "RU"
+     ]
+    }
+   }
+  },
+  "destination": {
+   "zoneId": "30000000-0000-4000-8000-000000000001",
+   "trafficFilter": {
+    "type": "APPLICATION",
+    "applicationFilter": {
+     "applicationIds": [
+      65538
+     ]
+    }
+   }
+  },
+  "ipProtocolScope": {
+   "ipVersion": "IPV4",
+   "protocolFilter": {
+    "type": "PRESET",
+    "preset": {
+     "name": "TCP_UDP"
+    }
+   }
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "id": "40000000-0000-4000-8000-000000000004",
+  "enabled": true,
+  "name": "VPN users",
+  "index": 40,
+  "action": {
+   "type": "ALLOW",
+   "allowReturnTraffic": false
+  },
+  "source": {
+   "zoneId": "30000000-0000-4000-8000-000000000003",
+   "trafficFilter": {
+    "type": "VPN_SERVER",
+    "vpnServerFilter": {
+     "vpnServerIds": [
+      "70000000-0000-4000-8000-000000000001"
+     ],
+     "matchOpposite": false
+    }
+   }
+  },
+  "destination": {
+   "zoneId": "30000000-0000-4000-8000-000000000001",
+   "trafficFilter": {
+    "type": "APPLICATION_CATEGORY",
+    "applicationCategoryFilter": {
+     "applicationCategoryIds": [
+      4
+     ]
+    }
+   }
+  },
+  "ipProtocolScope": {
+   "ipVersion": "IPV6"
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "id": "40000000-0000-4000-8000-000000000005",
+  "enabled": true,
+  "name": "Tunnel",
+  "index": 50,
+  "action": {
+   "type": "ALLOW",
+   "allowReturnTraffic": true
+  },
+  "source": {
+   "zoneId": "30000000-0000-4000-8000-000000000003",
+   "trafficFilter": {
+    "type": "SITE_TO_SITE_VPN_TUNNEL",
+    "siteToSiteVpnTunnelFilter": {
+     "siteToSiteVpnTunnelId": "71000000-0000-4000-8000-000000000001"
+    }
+   }
+  },
+  "destination": {
+   "zoneId": "30000000-0000-4000-8000-000000000001",
+   "trafficFilter": {
+    "type": "PORT",
+    "portFilter": {
+     "type": "PORTS",
+     "matchOpposite": false,
+     "items": [
+      {
+       "type": "PORT_NUMBER",
+       "value": 443
+      },
+      {
+       "type": "PORT_NUMBER_RANGE",
+       "start": 8000,
+       "stop": 8080
+      }
+     ]
+    }
+   }
+  },
+  "ipProtocolScope": {
+   "ipVersion": "IPV4",
+   "protocolFilter": {
+    "type": "PRESET",
+    "preset": {
+     "name": "TCP_UDP"
+    }
+   }
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "id": "40000000-0000-4000-8000-000000000006",
+  "enabled": true,
+  "name": "IID",
+  "index": 60,
+  "action": {
+   "type": "BLOCK"
+  },
+  "source": {
+   "zoneId": "30000000-0000-4000-8000-000000000001",
+   "trafficFilter": {
+    "type": "IPV6_IID",
+    "ipv6IidFilter": {
+     "ipv6Iid": "::1234",
+     "matchOpposite": false
+    }
+   }
+  },
+  "destination": {
+   "zoneId": "30000000-0000-4000-8000-000000000003",
+   "trafficFilter": {
+    "type": "IP_ADDRESS",
+    "ipAddressFilter": {
+     "type": "TRAFFIC_MATCHING_LIST",
+     "matchOpposite": false,
+     "trafficMatchingListId": "90000000-0000-4000-8000-000000000001"
+    }
+   }
+  },
+  "ipProtocolScope": {
+   "ipVersion": "IPV4",
+   "protocolFilter": {
+    "type": "PRESET",
+    "preset": {
+     "name": "TCP_UDP"
+    }
+   }
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "id": "40000000-0000-4000-8000-000000000007",
+  "enabled": true,
+  "name": "Any",
+  "index": 70,
+  "action": {
+   "type": "ALLOW",
+   "allowReturnTraffic": true
+  },
+  "source": {
+   "zoneId": "30000000-0000-4000-8000-000000000001"
+  },
+  "destination": {
+   "zoneId": "30000000-0000-4000-8000-000000000002"
+  },
+  "ipProtocolScope": {
+   "ipVersion": "IPV4",
+   "protocolFilter": {
+    "type": "PRESET",
+    "preset": {
+     "name": "TCP_UDP"
+    }
+   }
+  },
+  "loggingEnabled": false,
+  "reportFlowEnabled": false,
+  "metadata": {
+   "origin": "SYSTEM_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ }
+]

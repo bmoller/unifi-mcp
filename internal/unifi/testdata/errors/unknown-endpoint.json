@@ -1,0 +1,14 @@
+{
+  "body": {
+    "code": "api.request.error",
+    "message": "No endpoint GET /integration/v1/sites/00000000-0000-0000-0000-00000000517e/does-not-exist.",
+    "requestPath": "/scrubbed",
+    "statusCode": 404,
+    "statusName": "NOT_FOUND",
+    "timestamp": "2000-01-01T00:00:00Z"
+  },
+  "case": "unknown-endpoint",
+  "httpStatus": 404,
+  "request": "GET /v1/sites/00000000-0000-0000-0000-00000000517e/does-not-exist",
+  "source": "make probe 2026-12-05"
+}

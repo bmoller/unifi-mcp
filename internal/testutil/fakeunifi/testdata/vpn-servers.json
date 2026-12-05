@@ -1,0 +1,21 @@
+[
+ {
+  "type": "WIREGUARD",
+  "id": "70000000-0000-4000-8000-000000000001",
+  "name": "WireGuard",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "type": "OPENVPN",
+  "id": "70000000-0000-4000-8000-000000000002",
+  "name": "OpenVPN",
+  "enabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  }
+ }
+]

@@ -1,0 +1,7 @@
+[
+  {"type": "WIRED", "id": "c0000000-0000-4000-8000-000000000001", "name": "Desk PC", "connectedAt": "2026-12-04T18:00:00Z", "ipAddress": "192.168.1.20", "access": {"type": "DEFAULT"}, "macAddress": "AA-BB-CC-00-11-22", "uplinkDeviceId": "d0000000-0000-4000-8000-000000000002", "unknownField": "CANARY-UNKNOWN-91bd"},
+  {"type": "WIRELESS", "id": "c0000000-0000-4000-8000-000000000002", "name": "Kitchen Tablet", "connectedAt": "2026-12-04T19:00:00Z", "ipAddress": "192.168.1.21", "access": {"type": "GUEST", "authorized": true, "unknownField": "CANARY-UNKNOWN-91bd"}, "macAddress": "aa:bb:cc:00:11:33", "uplinkDeviceId": "d0000000-0000-4000-8000-000000000003"},
+  {"type": "WIRELESS", "id": "c0000000-0000-4000-8000-000000000003", "name": "kitchen speaker", "ipAddress": "fd00::5", "access": {"type": "DEFAULT"}, "macAddress": "aabbcc001144", "uplinkDeviceId": "d0000000-0000-4000-8000-000000000003"},
+  {"type": "VPN", "id": "c0000000-0000-4000-8000-000000000004", "name": "Laptop VPN", "connectedAt": "2026-12-04T20:00:00Z", "ipAddress": "10.8.0.2", "access": {"type": "DEFAULT"}, "uplinkDeviceId": "CANARY-UNKNOWN-91bd", "macAddress": "CANARY-UNKNOWN-91bd"},
+  {"type": "TELEPORT", "id": "c0000000-0000-4000-8000-000000000005", "name": "Travel Laptop", "ipAddress": "192.168.2.5", "access": {"type": "DEFAULT"}}
+]

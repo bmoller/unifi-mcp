@@ -1,0 +1,127 @@
+[
+ {
+  "management": "GATEWAY",
+  "id": "10000000-0000-4000-8000-000000000001",
+  "name": "Default",
+  "enabled": true,
+  "vlanId": 1,
+  "metadata": {
+   "origin": "SYSTEM_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": true,
+  "isolationEnabled": false,
+  "cellularBackupEnabled": true,
+  "zoneId": "30000000-0000-4000-8000-000000000001",
+  "internetAccessEnabled": true,
+  "mdnsForwardingEnabled": false,
+  "dhcpGuarding": {
+   "trustedDhcpServerIpAddresses": [
+    "192.168.1.1"
+   ]
+  },
+  "ipv4Configuration": {
+   "autoScaleEnabled": false,
+   "hostIpAddress": "192.168.1.1",
+   "prefixLength": 24,
+   "dhcpConfiguration": {
+    "mode": "SERVER",
+    "ipAddressRange": {
+     "start": "192.168.1.100",
+     "stop": "192.168.1.250"
+    },
+    "dnsServerIpAddressesOverride": [
+     "192.168.1.1",
+     "1.1.1.1"
+    ],
+    "leaseTimeSeconds": 86400,
+    "domainName": "home.example",
+    "pingConflictDetectionEnabled": true,
+    "option43Value": "CANARY-UNKNOWN-91bd",
+    "unknownField": "CANARY-UNKNOWN-91bd"
+   },
+   "natOutboundIpAddressConfiguration": [
+    {
+     "type": "AUTO",
+     "wanInterfaceId": "a0000000-0000-4000-8000-000000000001",
+     "ipAddressSelectionMode": "MAIN"
+    }
+   ]
+  },
+  "ipv6Configuration": {
+   "interfaceType": "PREFIX_DELEGATION",
+   "prefixDelegationWanInterfaceId": "a0000000-0000-4000-8000-000000000001",
+   "clientAddressAssignment": {
+    "slaacEnabled": true
+   }
+  }
+ },
+ {
+  "management": "GATEWAY",
+  "id": "10000000-0000-4000-8000-000000000002",
+  "name": "IoT",
+  "enabled": true,
+  "vlanId": 20,
+  "metadata": {
+   "origin": "USER_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": false,
+  "isolationEnabled": true,
+  "cellularBackupEnabled": false,
+  "zoneId": "30000000-0000-4000-8000-000000000002",
+  "internetAccessEnabled": false,
+  "mdnsForwardingEnabled": true,
+  "ipv4Configuration": {
+   "autoScaleEnabled": false,
+   "hostIpAddress": "10.20.0.1",
+   "prefixLength": 22,
+   "dhcpConfiguration": {
+    "mode": "RELAY",
+    "dhcpServerIpAddresses": [
+     "192.168.1.5"
+    ]
+   }
+  }
+ },
+ {
+  "management": "SWITCH",
+  "id": "10000000-0000-4000-8000-000000000003",
+  "name": "Lab",
+  "enabled": true,
+  "vlanId": 30,
+  "metadata": {
+   "origin": "USER_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": false,
+  "isolationEnabled": false,
+  "cellularBackupEnabled": false,
+  "deviceId": "d0000000-0000-4000-8000-000000000002",
+  "ipv4Configuration": {
+   "autoScaleEnabled": false,
+   "hostIpAddress": "10.30.0.1",
+   "prefixLength": 24,
+   "dhcpConfiguration": {
+    "mode": "SERVER",
+    "ipAddressRange": {
+     "start": "10.30.0.10",
+     "stop": "10.30.0.99"
+    },
+    "leaseTimeSeconds": 3600
+   }
+  }
+ },
+ {
+  "management": "UNMANAGED",
+  "id": "10000000-0000-4000-8000-000000000004",
+  "name": "Cameras",
+  "enabled": true,
+  "vlanId": 40,
+  "metadata": {
+   "origin": "USER_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": false
+ }
+]

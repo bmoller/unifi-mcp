@@ -1,0 +1,6 @@
+{
+ "d0000000-0000-4000-8000-000000000001": {"uptimeSec": 864000, "lastHeartbeatAt": "2026-12-05T00:00:00Z", "nextHeartbeatAt": "2026-12-05T00:00:10Z", "loadAverage1Min": 0.52, "loadAverage5Min": 0.48, "loadAverage15Min": 0.4, "cpuUtilizationPct": 12.5, "memoryUtilizationPct": 61.2, "uplink": {"txRateBps": 1200000, "rxRateBps": 35000000, "unknownField": "CANARY-UNKNOWN-91bd"}, "interfaces": {}, "unknownField": "CANARY-UNKNOWN-91bd"},
+ "d0000000-0000-4000-8000-000000000002": {"uptimeSec": 0, "lastHeartbeatAt": "2026-12-05T00:00:00Z", "cpuUtilizationPct": 0, "memoryUtilizationPct": 33.3, "uplink": {"txRateBps": 0, "rxRateBps": 500}, "interfaces": {}},
+ "d0000000-0000-4000-8000-000000000003": {"uptimeSec": 3600, "cpuUtilizationPct": 4, "memoryUtilizationPct": 40, "interfaces": {"radios": [{"frequencyGHz": 2.4, "txRetriesPct": 7.5}, {"frequencyGHz": 5, "txRetriesPct": 1.25, "unknownField": "CANARY-UNKNOWN-91bd"}, {"frequencyGHz": 6}]}},
+ "d0000000-0000-4000-8000-000000000004": {"interfaces": {}}
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "management": "GATEWAY",
+  "id": "10000000-0000-4000-8000-000000000001",
+  "name": "Default",
+  "enabled": true,
+  "vlanId": 1,
+  "metadata": {
+   "origin": "SYSTEM_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": true
+ },
+ {
+  "management": "GATEWAY",
+  "id": "10000000-0000-4000-8000-000000000002",
+  "name": "IoT",
+  "enabled": true,
+  "vlanId": 20,
+  "metadata": {
+   "origin": "USER_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": false
+ },
+ {
+  "management": "SWITCH",
+  "id": "10000000-0000-4000-8000-000000000003",
+  "name": "Lab",
+  "enabled": true,
+  "vlanId": 30,
+  "metadata": {
+   "origin": "USER_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": false
+ },
+ {
+  "management": "UNMANAGED",
+  "id": "10000000-0000-4000-8000-000000000004",
+  "name": "Cameras",
+  "enabled": true,
+  "vlanId": 40,
+  "metadata": {
+   "origin": "USER_DEFINED",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "default": false
+ }
+]

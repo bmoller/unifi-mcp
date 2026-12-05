@@ -1,0 +1,148 @@
+[
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000001",
+  "name": "Guest",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "OPEN"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ],
+  "hotspotConfiguration": {
+   "type": "CAPTIVE_PORTAL"
+  }
+ },
+ {
+  "type": "IOT_OPTIMIZED",
+  "id": "20000000-0000-4000-8000-000000000002",
+  "name": "IoT",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "SPECIFIC",
+   "networkId": "10000000-0000-4000-8000-000000000002"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_PERSONAL",
+   "presharedKeyNetworkIds": [
+    {
+     "type": "SPECIFIC",
+     "networkId": "10000000-0000-4000-8000-000000000002"
+    }
+   ]
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000003",
+  "name": "Modern",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA3_PERSONAL"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   5,
+   6
+  ]
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000004",
+  "name": "Home",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_WPA3_PERSONAL"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ]
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000005",
+  "name": "Corp2",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_ENTERPRISE"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ]
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000006",
+  "name": "Corp3",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA3_ENTERPRISE"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ]
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000007",
+  "name": "CorpMix",
+  "enabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_WPA3_ENTERPRISE"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ]
+ }
+]

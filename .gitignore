@@ -1,0 +1,7 @@
+/bin/
+*.out
+*.test
+*.swp
+.DS_Store
+.idea/
+.vscode/

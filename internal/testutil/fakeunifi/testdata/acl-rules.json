@@ -1,0 +1,76 @@
+[
+ {
+  "type": "IPV4",
+  "id": "50000000-0000-4000-8000-000000000001",
+  "enabled": true,
+  "name": "Block lab to cams",
+  "description": "lab isolation",
+  "action": "BLOCK",
+  "index": 0,
+  "enforcingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  },
+  "sourceFilter": {
+   "type": "NETWORKS",
+   "networkIds": [
+    "10000000-0000-4000-8000-000000000003"
+   ],
+   "portFilter": [
+    22
+   ]
+  },
+  "destinationFilter": {
+   "type": "IP_ADDRESSES_OR_SUBNETS",
+   "ipAddressesOrSubnets": [
+    "10.40.0.0/24"
+   ]
+  },
+  "protocolFilter": [
+   "TCP"
+  ],
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "type": "MAC",
+  "id": "50000000-0000-4000-8000-000000000002",
+  "enabled": false,
+  "name": "MAC allow",
+  "action": "ALLOW",
+  "index": 1,
+  "networkIdFilter": "10000000-0000-4000-8000-000000000003",
+  "sourceFilter": {
+   "type": "MAC_ADDRESSES",
+   "macAddresses": [
+    "AA:BB:CC:DD:EE:05"
+   ],
+   "prefixLength": 24
+  },
+  "metadata": {
+   "origin": "USER_DEFINED"
+  }
+ },
+ {
+  "type": "IPV4",
+  "id": "50000000-0000-4000-8000-000000000003",
+  "enabled": true,
+  "name": "Ports only",
+  "action": "ALLOW",
+  "index": 2,
+  "destinationFilter": {
+   "type": "PORTS",
+   "portFilter": [
+    80,
+    443
+   ]
+  },
+  "metadata": {
+   "origin": "DERIVED"
+  }
+ }
+]

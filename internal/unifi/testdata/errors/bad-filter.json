@@ -1,0 +1,15 @@
+{
+  "body": {
+    "code": "api.request.invalid-filter",
+    "message": "failed to parse filter expression: unknown filter function 'bogus' at 1:6",
+    "requestId": "00000000-0000-0000-0000-000000000000",
+    "requestPath": "/scrubbed",
+    "statusCode": 400,
+    "statusName": "BAD_REQUEST",
+    "timestamp": "2000-01-01T00:00:00Z"
+  },
+  "case": "bad-filter",
+  "httpStatus": 400,
+  "request": "GET /v1/sites/00000000-0000-0000-0000-00000000517e/devices?filter=name.bogus('x')",
+  "source": "make probe 2026-12-05"
+}

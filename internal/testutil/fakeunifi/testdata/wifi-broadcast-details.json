@@ -1,0 +1,425 @@
+[
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000001",
+  "name": "Guest",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "OPEN",
+   "encryption": "ENHANCED_OPEN"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ],
+  "hotspotConfiguration": {
+   "type": "CAPTIVE_PORTAL",
+   "unknownField": "CANARY-UNKNOWN-91bd"
+  },
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": true,
+  "hideName": false,
+  "uapsdEnabled": true,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "multicastFilteringPolicy": {
+   "action": "BLOCK"
+  },
+  "mdnsProxyConfiguration": {
+   "mode": "AUTO"
+  },
+  "broadcastingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  },
+  "arpProxyEnabled": true,
+  "bssTransitionEnabled": true,
+  "advertiseDeviceName": false,
+  "bandSteeringEnabled": true,
+  "mloEnabled": false,
+  "basicDataRateKbpsByFrequencyGHz": {
+   "2.4": 6000,
+   "5": 12000
+  },
+  "clientFilteringPolicy": {
+   "action": "BLOCK",
+   "macAddressFilter": [
+    "AA-BB-CC-DD-EE-01",
+    "aabbccddee02"
+   ]
+  },
+  "blackoutScheduleConfiguration": {
+   "days": [
+    {
+     "type": "ALL_DAY",
+     "day": "SUN"
+    },
+    {
+     "type": "TIME_RANGE",
+     "day": "MON",
+     "timeRanges": [
+      {
+       "startTime": "01:00",
+       "endTime": "05:00"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "IOT_OPTIMIZED",
+  "id": "20000000-0000-4000-8000-000000000002",
+  "name": "IoT",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "SPECIFIC",
+   "networkId": "10000000-0000-4000-8000-000000000002"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_PERSONAL",
+   "groupRekeyIntervalSeconds": 3600,
+   "fastRoamingEnabled": false,
+   "passphrase": "CANARY-SECRET-7f3a",
+   "presharedKeys": [
+    {
+     "network": {
+      "type": "SPECIFIC",
+      "networkId": "10000000-0000-4000-8000-000000000002"
+     },
+     "passphrase": "CANARY-SECRET-7f3a"
+    }
+   ],
+   "pmfMode": "OPTIONAL",
+   "radiusConfiguration": {
+    "profileId": "80000000-0000-4000-8000-000000000001",
+    "nasId": {
+     "type": "DERIVED",
+     "source": "DEVICE_NAME"
+    },
+    "macAuthenticationConfiguration": {
+     "macAddressFormat": "UPPERCASE_COLON_SEPARATED"
+    }
+   }
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": false,
+  "hideName": false,
+  "uapsdEnabled": true,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "multicastFilteringPolicy": {
+   "action": "BLOCK"
+  },
+  "mdnsProxyConfiguration": {
+   "mode": "AUTO"
+  },
+  "broadcastingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  }
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000003",
+  "name": "Modern",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA3_PERSONAL",
+   "fastRoamingEnabled": true,
+   "passphrase": "CANARY-SECRET-7f3a",
+   "saeConfiguration": {
+    "anticloggingThresholdSeconds": 5,
+    "syncTimeSeconds": 5
+   }
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   5,
+   6
+  ],
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": false,
+  "hideName": false,
+  "uapsdEnabled": true,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "multicastFilteringPolicy": {
+   "action": "BLOCK"
+  },
+  "mdnsProxyConfiguration": {
+   "mode": "AUTO"
+  },
+  "broadcastingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  },
+  "arpProxyEnabled": true,
+  "bssTransitionEnabled": true,
+  "advertiseDeviceName": false,
+  "bandSteeringEnabled": true,
+  "mloEnabled": false,
+  "basicDataRateKbpsByFrequencyGHz": {
+   "2.4": 6000,
+   "5": 12000
+  }
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000004",
+  "name": "Home",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_WPA3_PERSONAL",
+   "passphrase": "CANARY-SECRET-7f3a",
+   "pmfMode": "OPTIONAL",
+   "saeConfiguration": {
+    "anticloggingThresholdSeconds": 5,
+    "syncTimeSeconds": 5
+   },
+   "wpa3FastRoamingEnabled": true,
+   "presharedKeys": [
+    {
+     "network": {
+      "type": "SPECIFIC",
+      "networkId": "10000000-0000-4000-8000-000000000002"
+     },
+     "passphrase": "CANARY-SECRET-7f3a"
+    }
+   ]
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ],
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": false,
+  "hideName": false,
+  "uapsdEnabled": true,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "multicastFilteringPolicy": {
+   "action": "BLOCK"
+  },
+  "mdnsProxyConfiguration": {
+   "mode": "AUTO"
+  },
+  "broadcastingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  },
+  "arpProxyEnabled": true,
+  "bssTransitionEnabled": true,
+  "advertiseDeviceName": false,
+  "bandSteeringEnabled": true,
+  "mloEnabled": false,
+  "basicDataRateKbpsByFrequencyGHz": {
+   "2.4": 6000,
+   "5": 12000
+  }
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000005",
+  "name": "Corp2",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_ENTERPRISE",
+   "radiusConfiguration": {
+    "profileId": "80000000-0000-4000-8000-000000000001",
+    "nasId": {
+     "type": "USER_DEFINED",
+     "value": "nas-1"
+    }
+   },
+   "coaEnabled": false,
+   "pmfMode": "REQUIRED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ],
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": false,
+  "hideName": false,
+  "uapsdEnabled": true,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "multicastFilteringPolicy": {
+   "action": "BLOCK"
+  },
+  "mdnsProxyConfiguration": {
+   "mode": "AUTO"
+  },
+  "broadcastingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  },
+  "arpProxyEnabled": true,
+  "bssTransitionEnabled": true,
+  "advertiseDeviceName": false,
+  "bandSteeringEnabled": true,
+  "mloEnabled": false,
+  "basicDataRateKbpsByFrequencyGHz": {
+   "2.4": 6000,
+   "5": 12000
+  }
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000006",
+  "name": "Corp3",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA3_ENTERPRISE",
+   "radiusConfiguration": {
+    "profileId": "80000000-0000-4000-8000-000000000001",
+    "nasId": {
+     "type": "USER_DEFINED",
+     "value": "nas-1"
+    },
+    "macAuthenticationConfiguration": {
+     "macAddressFormat": "LOWERCASE_NOT_SEPARATED"
+    }
+   },
+   "coaEnabled": true,
+   "securityMode": "HIGH_SECURITY_192_BIT"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ],
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": false,
+  "hideName": true,
+  "uapsdEnabled": true,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "multicastFilteringPolicy": {
+   "action": "BLOCK"
+  },
+  "mdnsProxyConfiguration": {
+   "mode": "AUTO"
+  },
+  "broadcastingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  },
+  "arpProxyEnabled": true,
+  "bssTransitionEnabled": true,
+  "advertiseDeviceName": false,
+  "bandSteeringEnabled": true,
+  "mloEnabled": false,
+  "basicDataRateKbpsByFrequencyGHz": {
+   "2.4": 6000,
+   "5": 12000
+  }
+ },
+ {
+  "type": "STANDARD",
+  "id": "20000000-0000-4000-8000-000000000007",
+  "name": "CorpMix",
+  "enabled": false,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "network": {
+   "type": "NATIVE"
+  },
+  "securityConfiguration": {
+   "type": "WPA2_WPA3_ENTERPRISE",
+   "radiusConfiguration": {
+    "profileId": "80000000-0000-4000-8000-000000000001",
+    "nasId": {
+     "type": "USER_DEFINED",
+     "value": "nas-1"
+    }
+   },
+   "coaEnabled": false,
+   "pmfMode": "REQUIRED",
+   "wpa3FastRoamingEnabled": false
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd",
+  "broadcastingFrequenciesGHz": [
+   2.4,
+   5
+  ],
+  "multicastToUnicastConversionEnabled": false,
+  "clientIsolationEnabled": false,
+  "hideName": false,
+  "uapsdEnabled": true,
+  "channel2gLockedTo6": false,
+  "dtimPeriod2gLockedTo3": false,
+  "multicastFilteringPolicy": {
+   "action": "BLOCK"
+  },
+  "mdnsProxyConfiguration": {
+   "mode": "AUTO"
+  },
+  "broadcastingDeviceFilter": {
+   "type": "DEVICES",
+   "deviceIds": [
+    "d0000000-0000-4000-8000-000000000002"
+   ]
+  },
+  "arpProxyEnabled": true,
+  "bssTransitionEnabled": true,
+  "advertiseDeviceName": false,
+  "bandSteeringEnabled": true,
+  "mloEnabled": false,
+  "basicDataRateKbpsByFrequencyGHz": {
+   "2.4": 6000,
+   "5": 12000
+  }
+ }
+]

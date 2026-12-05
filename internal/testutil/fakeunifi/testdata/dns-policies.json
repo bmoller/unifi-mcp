@@ -1,0 +1,82 @@
+[
+ {
+  "type": "A_RECORD",
+  "id": "60000000-0000-4000-8000-000000000001",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "domain": "nas.home.example",
+  "ipv4Address": "192.168.1.5",
+  "ttlSeconds": 300,
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "type": "AAAA_RECORD",
+  "id": "60000000-0000-4000-8000-000000000002",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "domain": "nas.home.example",
+  "ipv6Address": "fd00::5",
+  "ttlSeconds": 300
+ },
+ {
+  "type": "CNAME_RECORD",
+  "id": "60000000-0000-4000-8000-000000000003",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "domain": "files.home.example",
+  "targetDomain": "nas.home.example",
+  "ttlSeconds": 600
+ },
+ {
+  "type": "MX_RECORD",
+  "id": "60000000-0000-4000-8000-000000000004",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "domain": "home.example",
+  "mailServerDomain": "mail.home.example",
+  "priority": 10
+ },
+ {
+  "type": "TXT_RECORD",
+  "id": "60000000-0000-4000-8000-000000000005",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "domain": "home.example",
+  "text": "v=spf1 -all"
+ },
+ {
+  "type": "SRV_RECORD",
+  "id": "60000000-0000-4000-8000-000000000006",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "domain": "home.example",
+  "serverDomain": "sip.home.example",
+  "service": "_sip",
+  "protocol": "_tcp",
+  "port": 5060,
+  "priority": 10,
+  "weight": 5
+ },
+ {
+  "type": "FORWARD_DOMAIN",
+  "id": "60000000-0000-4000-8000-000000000007",
+  "enabled": true,
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "domain": "corp.example",
+  "ipAddress": "10.0.0.53"
+ }
+]
