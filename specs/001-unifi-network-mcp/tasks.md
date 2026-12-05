@@ -37,12 +37,12 @@ CLI, `internal/<package>/` for logic, tests next to the code (`*_test.go`), fixt
 
 **Purpose**: Module, layout, and quality-gate tooling
 
-- [ ] T001 Create `go.mod` with module path `github.com/bmoller/unifi-mcp` and `go 1.26`; add the four direct dependencies at the versions in plan.md § Technical Context; create package doc files `internal/config/doc.go`, `internal/secret/doc.go`, `internal/transport/doc.go`, `internal/unifi/doc.go`, `internal/tools/doc.go`, `internal/testutil/fakeunifi/doc.go`, each with a one-sentence package comment that states the package purpose (plan.md § Structure Decision)
-- [ ] T002 [P] Review license and maintenance status of every module in `go.sum` (direct and transitive) and record the result in `specs/001-unifi-network-mcp/research.md` as R18 (constitution § Security Requirements) (depends on T001)
-- [ ] T003 [P] Create `.golangci.yml` (golangci-lint v2) that enables `govet`, `staticcheck`, `errcheck`, `gosec`, `revive`, and the `gofmt` formatter, per research.md R15
-- [ ] T004 [P] Create `Makefile` with targets `build` (output `bin/unifi-mcp`), `test` (`go test -race ./...`), `cover` (coverage profile, fail when total is below 90%), `lint`, `vuln` (`govulncheck`, pinned version), `probe` (`go test -tags probe -run TestProbe ./internal/unifi/`), and `check` (lint, cover, vuln), per research.md R15 and R17
-- [ ] T005 [P] Create `.github/workflows/ci.yml` that runs `make check` on push and pull request with pinned tool versions, per research.md R15
-- [ ] T006 [P] Create `.gitignore` entries for `bin/`, `coverage.out`, and editor files
+- [X] T001 Create `go.mod` with module path `github.com/bmoller/unifi-mcp` and `go 1.26`; add the four direct dependencies at the versions in plan.md § Technical Context; create package doc files `internal/config/doc.go`, `internal/secret/doc.go`, `internal/transport/doc.go`, `internal/unifi/doc.go`, `internal/tools/doc.go`, `internal/testutil/fakeunifi/doc.go`, each with a one-sentence package comment that states the package purpose (plan.md § Structure Decision)
+- [X] T002 [P] Review license and maintenance status of every module in `go.sum` (direct and transitive) and record the result in `specs/001-unifi-network-mcp/research.md` as R18 (constitution § Security Requirements) (depends on T001)
+- [X] T003 [P] Create `.golangci.yml` (golangci-lint v2) that enables `govet`, `staticcheck`, `errcheck`, `gosec`, `revive`, and the `gofmt` formatter, per research.md R15
+- [X] T004 [P] Create `Makefile` with targets `build` (output `bin/unifi-mcp`), `test` (`go test -race ./...`), `cover` (coverage profile, fail when total is below 90%), `lint`, `vuln` (`govulncheck`, pinned version), `probe` (`go test -tags probe -run TestProbe ./internal/unifi/`), and `check` (lint, cover, vuln), per research.md R15 and R17
+- [X] T005 [P] Create `.github/workflows/ci.yml` that runs `make check` on push and pull request with pinned tool versions, per research.md R15
+- [X] T006 [P] Create `.gitignore` entries for `bin/`, `coverage.out`, and editor files
 
 ---
 

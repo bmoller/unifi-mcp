@@ -272,3 +272,26 @@ Each item records a decision, the rationale, and the alternatives that were cons
   results to `internal/unifi/testdata/errors/` as fixtures for the error classification tests.
 - **Execution**: The operator runs the probe on a host that can reach the console. The
   development sandbox cannot reach private addresses.
+
+## R18. Dependency license and maintenance review
+
+Reviewed 2026-12-05. Scope: every module whose packages are compiled into `unifi-mcp`. Modules
+that are listed in `go.sum` only for module-graph resolution (tests and tools of dependencies)
+are not compiled and are not part of the binary.
+
+| Module | Version | License | Latest release | Assessment |
+|---|---|---|---|---|
+| `github.com/modelcontextprotocol/go-sdk` | v1.9.0 | MIT, moving to Apache-2.0 | 2026-11 | Active. Accepted (R2). |
+| `github.com/google/jsonschema-go` | v0.4.3 | MIT | 2026-04 | Active; maintained with the SDK. |
+| `github.com/segmentio/encoding` | v0.5.4 | MIT | 2026-03 | Active. |
+| `github.com/segmentio/asm` | v1.1.3 | MIT | 2021-12 | No release since 2021. Small, stable assembly helpers used by `segmentio/encoding`. Accepted; watch `govulncheck`. |
+| `github.com/yosida95/uritemplate/v3` | v3.0.2 | BSD-3-Clause | 2022-04 | No release since 2022. Small RFC 6570 parser; only resource templates use it, and this server registers none. Accepted. |
+| `golang.org/x/oauth2` | v0.35.0 | BSD-3-Clause | 2026-01 | Go project. Compiled in, not used (stdio only). |
+| `golang.org/x/sync` | v0.20.0 | BSD-3-Clause | 2026-02 | Go project. |
+| `golang.org/x/time` | v0.15.0 | BSD-3-Clause | 2026-02 | Go project. |
+| `golang.org/x/sys` | v0.50.0 | BSD-3-Clause | 2026-11 | Go project. |
+| `golang.org/x/term` | v0.48.0 | BSD-3-Clause | 2026-11 | Go project (R5). |
+| `github.com/godbus/dbus/v5` | v5.2.4 | BSD-2-Clause | 2026-10 | Active (R4). |
+| `github.com/spf13/pflag` | v1.1.0 | BSD-3-Clause | 2026-10 | Active (R3). |
+
+All licenses are permissive and compatible with each other. No module is archived.
