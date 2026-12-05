@@ -2,6 +2,7 @@ package unifi
 
 import (
 	"bytes"
+	"fmt"
 	"log/slog"
 	"strings"
 	"testing"
@@ -70,4 +71,27 @@ func TestEnumWarnerWarnsOnce(t *testing.T) {
 		t.Fatalf("%d warnings, want 1: %s", n, buf.String())
 	}
 	(&enumWarner{}).check("state", "X", "Y")
+}
+
+func TestEnumWarnerBounded(t *testing.T) {
+	var logs bytes.Buffer
+	w := &enumWarner{logger: slog.New(slog.NewTextHandler(&logs, nil))}
+	for i := range maxEnumWarnings + 50 {
+		w.check("f", fmt.Sprintf("value-%d", i))
+	}
+	if len(w.seen) != maxEnumWarnings {
+		t.Fatalf("%d entries", len(w.seen))
+	}
+	logs.Reset()
+	w = &enumWarner{logger: slog.New(slog.NewTextHandler(&logs, nil))}
+	w.check("f", strings.Repeat("A", 1000))
+	if strings.Contains(logs.String(), strings.Repeat("A", maxLoggedValue+1)) {
+		t.Fatal("long value logged in full")
+	}
+}
+
+func TestRawStringOnlyStrings(t *testing.T) {
+	if rawString([]byte(`"api.x"`)) != "api.x" || rawString([]byte(`{"a":1}`)) != "" || rawString(nil) != "" {
+		t.Fatal("rawString")
+	}
 }

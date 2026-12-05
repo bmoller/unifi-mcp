@@ -174,3 +174,20 @@ func TestDefaultPath(t *testing.T) {
 		t.Fatalf("DefaultPath() = %q", p)
 	}
 }
+
+func TestSaveTightensExistingDirectory(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "unifi-mcp")
+	if err := os.Mkdir(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := Save(filepath.Join(dir, "config.json"), valid()); err != nil {
+		t.Fatal(err)
+	}
+	fi, err := os.Stat(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fi.Mode().Perm() != 0o700 {
+		t.Fatalf("directory mode %04o", fi.Mode().Perm())
+	}
+}

@@ -54,12 +54,13 @@ type apiError struct {
 	RequestID  string          `json:"requestId"`
 }
 
+// rawString returns r as a string when it is a JSON string, or "" otherwise.
 func rawString(r json.RawMessage) string {
 	var s string
 	if json.Unmarshal(r, &s) == nil {
 		return s
 	}
-	return string(r)
+	return ""
 }
 
 // classifyStatus maps an HTTP error response to an Error. HTTP status decides first, except
@@ -69,7 +70,8 @@ func classifyStatus(status int, body []byte, logger *slog.Logger) *Error {
 	var ae apiError
 	_ = json.Unmarshal(body, &ae)
 	code := rawString(ae.Code)
-	logger.Debug("controller error response", "status", status, "code", code, "requestId", ae.RequestID)
+	logger.Debug("controller error response", "status", status, "code", truncate(code, maxLoggedValue),
+		"requestId", truncate(ae.RequestID, maxLoggedValue))
 
 	switch {
 	case status == http.StatusUnauthorized || strings.HasPrefix(code, "api.authentication."):

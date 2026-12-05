@@ -200,13 +200,13 @@ switch, and an access point; confirm that absent statistics are omitted.
 
 **Purpose**: End-to-end verification of the success criteria, documentation, and release checks
 
-- [ ] T066 [P] Write `cmd/unifi-mcp/e2e_test.go`: run `serve` in-process over pipes with the fake controller and a fake secret store, call all 19 tools at log level `debug`, and assert that neither standard output, standard error, nor any tool result contains the API key or a canary value (SC-003, research.md R14)
-- [ ] T067 [P] Write `internal/tools/performance_test.go`: fake controller with 50 devices, 500 clients, and 50 ms latency for each request; every tool returns in less than 5 s (SC-002)
-- [ ] T068 [P] Write `internal/unifi/live_test.go` behind build tag `live` and `UNIFI_MCP_LIVE=1`: read-only calls to each endpoint with the normal configuration and secret store, per quickstart.md § 2
-- [ ] T069 [P] Write `README.md`: purpose, Linux and Secret Service requirements, build, `unifi-mcp setup`, pin cross-check with openssl, MCP client registration, tool list (link to contracts/mcp-tools.md), and the read-only and secret-handling guarantees
-- [ ] T070 Review all tool descriptions in `internal/tools/*.go` and package comments in `internal/*/doc.go` for constitution Principle IV (brief, no restated code, no history)
-- [ ] T071 Run a focused security review of the branch (`/security-review`) covering secret handling, TLS pinning, the setup command, and read-only enforcement; fix findings and record the result in `specs/001-unifi-network-mcp/checklists/security-review.md` (constitution § Security Requirements)
-- [ ] T072 Run `make check` (`Makefile`) and fix every lint, coverage (≥ 90%), and `govulncheck` finding across the repository
+- [X] T066 [P] Write `cmd/unifi-mcp/e2e_test.go`: run `serve` in-process over pipes with the fake controller and a fake secret store, call all 19 tools at log level `debug`, and assert that neither standard output, standard error, nor any tool result contains the API key or a canary value (SC-003, research.md R14)
+- [X] T067 [P] Write `internal/tools/performance_test.go`: fake controller with 50 devices, 500 clients, and 50 ms latency for each request; every tool returns in less than 5 s (SC-002)
+- [X] T068 [P] Write `internal/unifi/live_test.go` behind build tag `live` and `UNIFI_MCP_LIVE=1`: read-only calls to each endpoint with the normal configuration and secret store, per quickstart.md § 2
+- [X] T069 [P] Write `README.md`: purpose, Linux and Secret Service requirements, build, `unifi-mcp setup`, pin cross-check with openssl, MCP client registration, tool list (link to contracts/mcp-tools.md), and the read-only and secret-handling guarantees
+- [X] T070 Review all tool descriptions in `internal/tools/*.go` and package comments in `internal/*/doc.go` for constitution Principle IV (brief, no restated code, no history)
+- [X] T071 Run a focused security review of the branch (`/security-review`) covering secret handling, TLS pinning, the setup command, and read-only enforcement; fix findings and record the result in `specs/001-unifi-network-mcp/checklists/security-review.md` (constitution § Security Requirements)
+- [X] T072 Run `make check` (`Makefile`) and fix every lint, coverage (≥ 90%), and `govulncheck` finding across the repository
 - [ ] T073 Operator validation: run quickstart.md § 3 against the console, including the SC-001 questions, the 20-item spot check (SC-006), the negative checks, and the setup time (SC-008); record results in `specs/001-unifi-network-mcp/checklists/validation.md`
 
 ---

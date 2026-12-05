@@ -113,11 +113,25 @@ func (w *enumWarner) check(field, v string, known ...string) {
 	if w.seen == nil {
 		w.seen = map[string]bool{}
 	}
-	if w.seen[key] {
+	if w.seen[key] || len(w.seen) >= maxEnumWarnings {
 		return
 	}
 	w.seen[key] = true
 	if w.logger != nil {
-		w.logger.Warn("unknown enum value from controller", "field", field, "value", v)
+		w.logger.Warn("unknown enum value from controller", "field", field, "value", truncate(v, maxLoggedValue))
 	}
+}
+
+const (
+	// maxEnumWarnings bounds the memory that a misbehaving controller can make the warner use.
+	maxEnumWarnings = 256
+	// maxLoggedValue bounds the length of controller-supplied text in logs.
+	maxLoggedValue = 64
+)
+
+func truncate(v string, n int) string {
+	if len(v) <= n {
+		return v
+	}
+	return v[:n] + "..."
 }

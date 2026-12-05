@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"syscall"
 
 	"github.com/bmoller/unifi-mcp/internal/transport"
 )
@@ -62,21 +63,26 @@ func DefaultPath() (string, error) {
 // Load reads and validates the configuration file at path.
 func Load(path string) (Config, error) {
 	var c Config
-	fi, err := os.Stat(path)
+	f, err := os.Open(path) //nolint:gosec // path is the operator's configuration file
 	if errors.Is(err, fs.ErrNotExist) {
 		return c, fmt.Errorf("%w: %s", ErrNotFound, path)
 	}
 	if err != nil {
 		return c, err
 	}
-	if fi.Mode().Perm()&0o077 != 0 {
-		return c, fmt.Errorf("%w: %s has mode %04o", ErrPermissions, path, fi.Mode().Perm())
-	}
-	f, err := os.Open(path) //nolint:gosec // path is the operator's configuration file
+	defer func() { _ = f.Close() }()
+	// Check the open file, not the path, so that the file cannot be replaced between the check
+	// and the read.
+	fi, err := f.Stat()
 	if err != nil {
 		return c, err
 	}
-	defer func() { _ = f.Close() }()
+	if fi.Mode().Perm()&0o077 != 0 {
+		return c, fmt.Errorf("%w: %s has mode %04o", ErrPermissions, path, fi.Mode().Perm())
+	}
+	if err := checkOwner(fi); err != nil {
+		return c, fmt.Errorf("%w: %s: %v", ErrPermissions, path, err)
+	}
 	data, err := io.ReadAll(io.LimitReader(f, maxFileSize+1))
 	if err != nil {
 		return c, err
@@ -107,6 +113,10 @@ func Save(path string, c Config) error {
 	data = append(data, '\n')
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	// MkdirAll keeps the mode of a directory that already exists.
+	if err := os.Chmod(dir, 0o700); err != nil { //nolint:gosec // a directory needs the execute bit; 0700 is owner-only
 		return err
 	}
 	tmp, err := os.CreateTemp(dir, ".config-*.json")
@@ -202,6 +212,18 @@ func ValidateHost(h string) error {
 		if !labelPattern.MatchString(label) {
 			return invalid
 		}
+	}
+	return nil
+}
+
+// checkOwner refuses a file that another user owns.
+func checkOwner(fi fs.FileInfo) error {
+	st, ok := fi.Sys().(*syscall.Stat_t)
+	if !ok {
+		return nil
+	}
+	if int(st.Uid) != os.Getuid() {
+		return fmt.Errorf("owned by user %d, not by the current user", st.Uid)
 	}
 	return nil
 }

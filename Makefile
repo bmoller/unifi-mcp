@@ -5,7 +5,7 @@ GOLANGCI_LINT_VERSION := v2.15.0
 GOVULNCHECK_VERSION := v1.10.0
 COVERAGE_MIN := 90
 
-.PHONY: build test cover lint vuln probe tools check
+.PHONY: build test cover lint vuln probe live tools check
 
 build:
 	$(GO) build -trimpath -o bin/unifi-mcp ./cmd/unifi-mcp
@@ -23,7 +23,7 @@ cover:
 		|| { echo "coverage is below $(COVERAGE_MIN)%"; exit 1; }
 
 lint:
-	$(GOLANGCI_LINT) run ./...
+	$(GOLANGCI_LINT) run --build-tags live,probe ./...
 
 vuln:
 	$(GOVULNCHECK) ./...
@@ -31,6 +31,10 @@ vuln:
 # Sends GET requests to the configured controller; run on a host that can reach it.
 probe:
 	$(GO) test -tags probe -run TestProbe -count=1 -v ./internal/unifi/
+
+# Sends GET requests to the configured controller; run on a host that can reach it.
+live:
+	UNIFI_MCP_LIVE=1 $(GO) test -tags live -run TestLive -count=1 -v ./internal/unifi/
 
 tools:
 	$(GO) install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)

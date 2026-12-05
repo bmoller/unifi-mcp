@@ -76,12 +76,12 @@ func (c *Client) get(ctx context.Context, path string, q url.Values, out any, li
 	if len(q) > 0 {
 		u += "?" + q.Encode()
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil) //nolint:gosec // G704: the host is the operator-configured controller; path segments are escaped
 	if err != nil {
 		return invalidResponse(err)
 	}
 	req.Header.Set("Accept", "application/json")
-	resp, err := c.http.Do(req)
+	resp, err := c.http.Do(req) //nolint:gosec // G704: see above
 	if err != nil {
 		return classifyTransport(err)
 	}

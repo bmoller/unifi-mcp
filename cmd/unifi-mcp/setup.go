@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	flag "github.com/spf13/pflag"
 
@@ -149,7 +150,7 @@ func (s *setupRun) run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("connection test failed: %w", err)
 	}
-	s.say("Connected. Network application version %s.", info.ApplicationVersion)
+	s.say("Connected. Network application version %s.", printable(info.ApplicationVersion))
 	if !unifi.VersionAtLeast(info.ApplicationVersion) {
 		s.say("Warning: version %s or later is required; some tools may report 'unsupported'.", unifi.MinimumVersion)
 	}
@@ -282,10 +283,23 @@ func (s *setupRun) choosePins(ctx context.Context, host string) ([]transport.Pin
 	return []transport.Pin{presented}, nil
 }
 
+// describeCertificate prints the fingerprint last, directly above the prompt. The certificate is
+// not yet trusted, so its text fields are sanitized: control characters could otherwise move the
+// cursor and overwrite the fingerprint line.
 func (s *setupRun) describeCertificate(cert *x509.Certificate, pin transport.Pin) {
-	s.say("  fingerprint: %s\n  subject:     %s\n  issuer:      %s\n  not before:  %s\n  not after:   %s",
-		pin, cert.Subject, cert.Issuer,
-		cert.NotBefore.UTC().Format(time.RFC3339), cert.NotAfter.UTC().Format(time.RFC3339))
+	s.say("  subject:     %s\n  issuer:      %s\n  not before:  %s\n  not after:   %s\n  fingerprint: %s",
+		printable(cert.Subject.String()), printable(cert.Issuer.String()),
+		cert.NotBefore.UTC().Format(time.RFC3339), cert.NotAfter.UTC().Format(time.RFC3339), pin)
+}
+
+// printable replaces non-printable runes in controller-supplied text with U+FFFD.
+func printable(v string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsPrint(r) {
+			return r
+		}
+		return '\uFFFD'
+	}, v)
 }
 
 func (s *setupRun) chooseSite(sites []unifi.Site) (unifi.Site, error) {
@@ -301,7 +315,7 @@ func (s *setupRun) chooseSite(sites []unifi.Site) (unifi.Site, error) {
 		return unifi.Site{}, fmt.Errorf("no site named %q", s.flags.site)
 	}
 	if len(sites) == 1 {
-		s.say("Site: %s", sites[0].Name)
+		s.say("Site: %s", printable(sites[0].Name))
 		return sites[0], nil
 	}
 	def := 0
@@ -320,7 +334,7 @@ func (s *setupRun) chooseSite(sites []unifi.Site) (unifi.Site, error) {
 	}
 	s.say("Sites:")
 	for i, site := range sites {
-		s.say("  %d) %s (%s)", i+1, site.Name, site.InternalReference)
+		s.say("  %d) %s (%s)", i+1, printable(site.Name), printable(site.InternalReference))
 	}
 	defText := ""
 	if def > 0 {

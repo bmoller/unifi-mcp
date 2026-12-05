@@ -400,3 +400,24 @@ func TestSetupUsage(t *testing.T) {
 		}
 	})
 }
+
+func TestPrintableStripsControlCharacters(t *testing.T) {
+	in := "CN=evil\x1b[1A\x1b[2K  fingerprint: sha256//x\u200b"
+	got := printable(in)
+	if strings.ContainsAny(got, "\x1b\u200b") || !strings.HasPrefix(got, "CN=evil") {
+		t.Fatalf("printable(%q) = %q", in, got)
+	}
+	if printable("Home Site ü") != "Home Site ü" {
+		t.Fatal("printable text changed")
+	}
+}
+
+func TestSetupFingerprintPrintedLast(t *testing.T) {
+	c := newSetupCase(t, "y\n", newKey)
+	c.wantSuccess(c.run("-H", c.fake.Host()))
+	out := c.ta.errOut.String()
+	fp := strings.Index(out, "fingerprint:")
+	if fp < 0 || fp < strings.Index(out, "not after:") || fp > strings.Index(out, "Accept this fingerprint?") {
+		t.Fatalf("fingerprint is not directly above the prompt: %s", out)
+	}
+}
