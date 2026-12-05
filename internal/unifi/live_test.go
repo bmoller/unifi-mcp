@@ -5,8 +5,11 @@ package unifi
 import (
 	"context"
 	"encoding/json"
+	"fmt"
+	"log/slog"
 	"os"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -15,13 +18,15 @@ import (
 	"github.com/bmoller/unifi-mcp/internal/transport"
 )
 
-// TestLive calls every read endpoint that the tools use against the configured console. Run it
+// TestLive calls every read endpoint that the tools use against the configured console. It reads
+// every page of every list, requests detail for every item that has a detail endpoint, and shows
+// the warnings that the client logs, for example for values outside the documented enums. Run it
 // with UNIFI_MCP_LIVE=1 go test -tags live ./internal/unifi/ (quickstart.md § 2).
 func TestLive(t *testing.T) {
 	if os.Getenv("UNIFI_MCP_LIVE") != "1" {
 		t.Skip("set UNIFI_MCP_LIVE=1 to run live tests")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
 
 	path := os.Getenv("UNIFI_MCP_CONFIG")
@@ -52,8 +57,9 @@ func TestLive(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c := New(hc, cfg.Host, cfg.SiteID, nil)
-	page := ListOptions{Limit: 25}
+	warnings := &warnLog{t: t}
+	logger := slog.New(slog.NewTextHandler(warnings, &slog.HandlerOptions{Level: slog.LevelWarn}))
+	c := New(hc, cfg.Host, cfg.SiteID, logger)
 
 	// noSecrets fails when v serializes with a field name of a Wi-Fi secret.
 	noSecrets := func(t *testing.T, v any) {
@@ -64,11 +70,11 @@ func TestLive(t *testing.T) {
 			t.Fatalf("output names a secret field: %s", b)
 		}
 	}
-	check := func(name string, fn func(t *testing.T) any) {
+	check := func(name string, fn func(t *testing.T) (any, string)) {
 		t.Run(name, func(t *testing.T) {
-			v := fn(t)
+			v, summary := fn(t)
 			noSecrets(t, v)
-			t.Logf("%s: ok", name)
+			t.Logf("%s: ok (%s)", name, summary)
 		})
 	}
 	must := func(t *testing.T, err error) {
@@ -78,95 +84,143 @@ func TestLive(t *testing.T) {
 		}
 	}
 
-	check("info", func(t *testing.T) any {
+	check("info", func(t *testing.T) (any, string) {
 		info, err := c.GetInfo(ctx)
 		must(t, err)
 		if !VersionAtLeast(info.ApplicationVersion) {
 			t.Logf("version %s is older than %s", info.ApplicationVersion, MinimumVersion)
 		}
-		return info
+		return info, "version " + info.ApplicationVersion
 	})
-	check("sites", func(t *testing.T) any { v, err := c.ListSites(ctx); must(t, err); return v })
-
-	devices, err := c.ListDevices(ctx, page)
-	must(t, err)
-	check("device detail and statistics", func(t *testing.T) any {
-		if len(devices.Data) == 0 {
-			t.Skip("no devices")
-		}
-		d, err := c.GetDevice(ctx, devices.Data[0].ID)
+	check("sites", func(t *testing.T) (any, string) {
+		v, err := c.ListSites(ctx)
 		must(t, err)
-		s, err := c.GetDeviceStatistics(ctx, devices.Data[0].ID)
-		must(t, err)
-		return []any{d, s}
+		return v, fmt.Sprintf("%d sites", len(v))
 	})
-
-	clients, err := c.ListClients(ctx, page)
-	must(t, err)
-	check("client detail and counts", func(t *testing.T) any {
-		out := []any{clients}
-		if len(clients.Data) > 0 {
-			cl, err := c.GetClient(ctx, clients.Data[0].ID)
+	check("devices", func(t *testing.T) (any, string) {
+		list := all(ctx, t, c.ListDevices)
+		out := []any{list}
+		noIP := 0
+		for _, d := range list {
+			if d.IPAddress == "" {
+				noIP++
+			}
+			detail, err := c.GetDevice(ctx, d.ID)
 			must(t, err)
-			out = append(out, cl)
+			stats, err := c.GetDeviceStatistics(ctx, d.ID)
+			must(t, err)
+			out = append(out, detail, stats)
 		}
+		return out, fmt.Sprintf("%d devices with detail and statistics, %d without an IP address", len(list), noIP)
+	})
+	check("clients", func(t *testing.T) (any, string) {
+		list := all(ctx, t, c.ListClients)
+		out := []any{list}
+		for _, cl := range list {
+			detail, err := c.GetClient(ctx, cl.ID)
+			must(t, err)
+			out = append(out, detail)
+		}
+		counts := make([]string, 0, len(ClientTypes))
 		for _, typ := range ClientTypes {
 			n, err := c.CountClientsByType(ctx, typ)
 			must(t, err)
-			out = append(out, n)
+			counts = append(counts, fmt.Sprintf("%s %d", typ, n))
 		}
-		return out
+		return out, fmt.Sprintf("%d clients with detail; %s", len(list), strings.Join(counts, ", "))
 	})
-
-	check("wans", func(t *testing.T) any { v, err := c.ListWANs(ctx, page); must(t, err); return v })
-	check("networks", func(t *testing.T) any {
-		p, err := c.ListNetworks(ctx, page)
-		must(t, err)
-		out := []any{p}
-		for _, n := range p.Data {
+	check("wans", func(t *testing.T) (any, string) {
+		list := all(ctx, t, c.ListWANs)
+		return list, fmt.Sprintf("%d WANs", len(list))
+	})
+	check("networks", func(t *testing.T) (any, string) {
+		list := all(ctx, t, c.ListNetworks)
+		out := []any{list}
+		for _, n := range list {
 			d, err := c.GetNetwork(ctx, n.ID)
 			must(t, err)
 			out = append(out, d)
 		}
-		return out
+		return out, fmt.Sprintf("%d networks with detail", len(list))
 	})
-	check("wifi", func(t *testing.T) any {
-		p, err := c.ListWifiBroadcasts(ctx, page)
-		must(t, err)
-		out := []any{p}
-		for _, b := range p.Data {
+	check("wifi", func(t *testing.T) (any, string) {
+		list := all(ctx, t, c.ListWifiBroadcasts)
+		out := []any{list}
+		for _, b := range list {
 			d, err := c.GetWifiBroadcast(ctx, b.ID)
 			must(t, err)
 			out = append(out, d)
 		}
-		return out
+		return out, fmt.Sprintf("%d broadcasts with detail", len(list))
 	})
-	check("firewall", func(t *testing.T) any {
-		z, err := c.ListFirewallZones(ctx, page)
-		must(t, err)
-		p, err := c.ListFirewallPolicies(ctx, page)
-		must(t, err)
-		out := []any{z, p}
-		if len(z.Data) >= 2 {
-			o, err := c.GetFirewallPolicyOrder(ctx, z.Data[0].ID, z.Data[1].ID)
-			must(t, err)
-			out = append(out, o)
+	check("firewall", func(t *testing.T) (any, string) {
+		zones := all(ctx, t, c.ListFirewallZones)
+		policies := all(ctx, t, c.ListFirewallPolicies)
+		out := []any{zones, policies}
+		pairs := 0
+		for _, src := range zones {
+			for _, dst := range zones {
+				o, err := c.GetFirewallPolicyOrder(ctx, src.ID, dst.ID)
+				must(t, err)
+				out = append(out, o)
+				pairs++
+			}
 		}
-		return out
+		return out, fmt.Sprintf("%d zones, %d policies, ordering for %d zone pairs", len(zones), len(policies), pairs)
 	})
-	check("acl", func(t *testing.T) any {
-		r, err := c.ListACLRules(ctx, page)
-		must(t, err)
+	check("acl", func(t *testing.T) (any, string) {
+		rules := all(ctx, t, c.ListACLRules)
 		o, err := c.GetACLRuleOrder(ctx)
 		must(t, err)
-		return []any{r, o}
+		return []any{rules, o}, fmt.Sprintf("%d rules", len(rules))
 	})
-	check("dns", func(t *testing.T) any { v, err := c.ListDNSPolicies(ctx, page); must(t, err); return v })
-	check("vpn", func(t *testing.T) any {
-		s, err := c.ListVPNServers(ctx, page)
-		must(t, err)
-		tun, err := c.ListVPNTunnels(ctx, page)
-		must(t, err)
-		return []any{s, tun}
+	check("dns", func(t *testing.T) (any, string) {
+		list := all(ctx, t, c.ListDNSPolicies)
+		return list, fmt.Sprintf("%d policies", len(list))
 	})
+	check("vpn", func(t *testing.T) (any, string) {
+		servers := all(ctx, t, c.ListVPNServers)
+		tunnels := all(ctx, t, c.ListVPNTunnels)
+		return []any{servers, tunnels}, fmt.Sprintf("%d servers, %d tunnels", len(servers), len(tunnels))
+	})
+
+	t.Logf("client warnings: %d", warnings.count())
+}
+
+// all reads every page of a list.
+func all[T any](ctx context.Context, t *testing.T, list func(context.Context, ListOptions) (Page[T], error)) []T {
+	t.Helper()
+	var out []T
+	for offset := 0; ; {
+		p, err := list(ctx, ListOptions{Offset: offset, Limit: MaxPageSize})
+		if err != nil {
+			t.Fatalf("offset %d: %v", offset, err)
+		}
+		out = append(out, p.Data...)
+		offset += len(p.Data)
+		if len(p.Data) == 0 || int64(offset) >= p.TotalCount {
+			return out
+		}
+	}
+}
+
+// warnLog writes client log records to the test log and counts them.
+type warnLog struct {
+	t  *testing.T
+	mu sync.Mutex
+	n  int
+}
+
+func (w *warnLog) Write(b []byte) (int, error) {
+	w.mu.Lock()
+	w.n++
+	w.mu.Unlock()
+	w.t.Logf("client log: %s", strings.TrimRight(string(b), "\n"))
+	return len(b), nil
+}
+
+func (w *warnLog) count() int {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.n
 }
