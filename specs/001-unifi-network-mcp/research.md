@@ -305,3 +305,7 @@ are not compiled and are not part of the binary.
 | `github.com/spf13/pflag` | v1.1.0 | BSD-3-Clause | 2026-10 | Active (R3). |
 
 All licenses are permissive and compatible with each other. No module is archived.
+
+Project license (decided 2026-12-05): Apache-2.0, in `LICENSE`. All licenses above are
+compatible with it. A binary release must include the copyright and license text of each module
+above; source distribution meets this through the module files.

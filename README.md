@@ -125,3 +125,10 @@ make probe        # optional: records controller error responses as test fixture
 
 `make live` and `make probe` read the normal configuration and Secret Service item, and send only
 `GET` requests.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+Third-party modules have their own licenses (MIT, BSD-2-Clause, BSD-3-Clause, and Apache-2.0).
+The review is in `specs/001-unifi-network-mcp/research.md` § R18.
