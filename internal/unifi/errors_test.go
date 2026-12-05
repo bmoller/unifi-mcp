@@ -22,14 +22,14 @@ type errorFixture struct {
 }
 
 // Expected categories for the probe cases (research.md R17). Update after each probe run.
+// limit-above-maximum is absent: the controller caps limit at 200 and returns HTTP 200.
 var wantProbeCategory = map[string]Category{
-	"no-api-key":          CategoryAuthentication,
-	"wrong-api-key":       CategoryAuthentication,
-	"malformed-uuid":      CategoryValidation,
-	"unknown-uuid":        CategoryNotFound,
-	"bad-filter":          CategoryValidation,
-	"limit-above-maximum": CategoryValidation,
-	"unknown-endpoint":    CategoryNotFound,
+	"no-api-key":       CategoryAuthentication,
+	"wrong-api-key":    CategoryAuthentication,
+	"malformed-uuid":   CategoryValidation,
+	"unknown-uuid":     CategoryNotFound,
+	"bad-filter":       CategoryValidation,
+	"unknown-endpoint": CategoryNotFound,
 }
 
 func TestClassifyProbeFixtures(t *testing.T) {
@@ -47,6 +47,18 @@ func TestClassifyProbeFixtures(t *testing.T) {
 		if err := json.Unmarshal(raw, &fx); err != nil {
 			t.Fatalf("%s: %v", f, err)
 		}
+		if fx.Case == "limit-above-maximum" {
+			var page struct {
+				Limit int `json:"limit"`
+			}
+			_ = json.Unmarshal(fx.Body, &page)
+			if fx.HTTPStatus != 200 || page.Limit != MaxPageSize {
+				t.Errorf("%s: HTTP %d, limit %d; want HTTP 200 with limit capped at %d",
+					fx.Case, fx.HTTPStatus, page.Limit, MaxPageSize)
+			}
+			seen[fx.Case] = true
+			continue
+		}
 		want, ok := wantProbeCategory[fx.Case]
 		if !ok {
 			t.Errorf("%s: no expected category for case %q", f, fx.Case)
@@ -62,6 +74,9 @@ func TestClassifyProbeFixtures(t *testing.T) {
 		if !seen[c] {
 			t.Errorf("no fixture for probe case %q", c)
 		}
+	}
+	if !seen["limit-above-maximum"] {
+		t.Error(`no fixture for probe case "limit-above-maximum"`)
 	}
 }
 

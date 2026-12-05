@@ -3,6 +3,7 @@
 package unifi
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -91,6 +92,10 @@ func TestProbe(t *testing.T) {
 				}
 			}
 		}
+		// A success body holds real network inventory. Keep only the paging fields.
+		if items, ok := parsed["data"].([]any); ok {
+			parsed["data"] = fmt.Sprintf("[%d items removed]", len(items))
+		}
 		var bodyOut any = parsed
 		if parsed == nil {
 			bodyOut = string(body)
@@ -102,6 +107,7 @@ func TestProbe(t *testing.T) {
 			"httpStatus": resp.StatusCode,
 			"body":       bodyOut,
 		}, "", "  ")
+		out = bytes.ReplaceAll(out, []byte(cfg.SiteID), []byte(probeSiteID))
 		file := filepath.Join("testdata", "errors", tc.name+".json")
 		if err := os.WriteFile(file, append(out, '\n'), 0o600); err != nil {
 			t.Fatal(err)
@@ -109,6 +115,9 @@ func TestProbe(t *testing.T) {
 		t.Logf("%s: HTTP %d -> %s", tc.name, resp.StatusCode, file)
 	}
 }
+
+// probeSiteID replaces the real site ID in fixtures.
+const probeSiteID = "00000000-0000-0000-0000-00000000517e"
 
 func randomHex(t *testing.T, n int) string {
 	b := make([]byte, n)

@@ -8,6 +8,8 @@ import (
 	"testing"
 )
 
+// The UUID in these tests is the default-site ID that is the same on every console; see
+// fakeunifi.SiteID.
 func TestIsUUID(t *testing.T) {
 	if !IsUUID("88f7af54-98f8-306a-a1c7-c9349722b1f6") || !IsUUID("88F7AF54-98F8-306A-A1C7-C9349722B1F6") {
 		t.Fatal("valid UUID rejected")

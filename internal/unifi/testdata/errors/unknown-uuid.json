@@ -1,1 +1,15 @@
-{"case":"unknown-uuid","request":"GET /v1/sites/{siteId}/devices/{random}","source":"hand-written; replace with make probe","httpStatus":404,"body":{"statusCode":404,"statusName":"NOT_FOUND","code":"api.resource.not-found","message":"Not found","timestamp":"2000-01-01T00:00:00Z","requestPath":"/scrubbed","requestId":"00000000-0000-0000-0000-000000000000"}}
+{
+  "body": {
+    "code": "api.resource-not-found",
+    "message": "Requested resource does not exist",
+    "requestId": "00000000-0000-0000-0000-000000000000",
+    "requestPath": "/scrubbed",
+    "statusCode": 404,
+    "statusName": "NOT_FOUND",
+    "timestamp": "2000-01-01T00:00:00Z"
+  },
+  "case": "unknown-uuid",
+  "httpStatus": 404,
+  "request": "GET /v1/sites/00000000-0000-0000-0000-00000000517e/devices/1305a6f7-120c-44f2-ad7b-ebb478f0cd8b",
+  "source": "make probe 2026-12-05"
+}

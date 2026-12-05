@@ -17,8 +17,9 @@ func pin(seed string) string {
 
 func valid() Config {
 	return Config{
-		Version:  Version,
-		Host:     "192.168.1.1",
+		Version: Version,
+		Host:    "192.168.1.1",
+		// The default-site ID that is the same on every console; see fakeunifi.SiteID.
 		SiteID:   "88f7af54-98f8-306a-a1c7-c9349722b1f6",
 		SiteName: "Default",
 		Pins:     []string{pin("a")},
@@ -108,6 +109,7 @@ func TestLoadRefusesLoosePermissions(t *testing.T) {
 }
 
 func TestLoadRejectsMalformed(t *testing.T) {
+	// siteId below is the default-site ID that is the same on every console; see fakeunifi.SiteID.
 	cases := map[string]string{
 		"not json":      "{",
 		"unknown field": `{"version":1,"host":"h","siteId":"88f7af54-98f8-306a-a1c7-c9349722b1f6","pins":["` + pin("a") + `"],"apiKey":"x"}`,

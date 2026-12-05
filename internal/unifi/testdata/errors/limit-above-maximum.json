@@ -1,1 +1,13 @@
-{"case":"limit-above-maximum","request":"GET /v1/sites/{siteId}/devices?limit=500","source":"hand-written; replace with make probe","httpStatus":400,"body":{"statusCode":400,"statusName":"BAD_REQUEST","code":"api.request.invalid-parameter","message":"Invalid limit","timestamp":"2000-01-01T00:00:00Z","requestPath":"/scrubbed","requestId":"00000000-0000-0000-0000-000000000000"}}
+{
+  "body": {
+    "count": 7,
+    "data": "[7 items removed]",
+    "limit": 200,
+    "offset": 0,
+    "totalCount": 7
+  },
+  "case": "limit-above-maximum",
+  "httpStatus": 200,
+  "request": "GET /v1/sites/00000000-0000-0000-0000-00000000517e/devices?limit=500",
+  "source": "make probe 2026-12-05"
+}

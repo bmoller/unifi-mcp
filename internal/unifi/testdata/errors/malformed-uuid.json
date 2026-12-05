@@ -1,1 +1,15 @@
-{"case":"malformed-uuid","request":"GET /v1/sites/not-a-uuid/devices","source":"hand-written; replace with make probe","httpStatus":400,"body":{"statusCode":400,"statusName":"BAD_REQUEST","code":"api.request.argument-type-mismatch","message":"Invalid value","timestamp":"2000-01-01T00:00:00Z","requestPath":"/scrubbed","requestId":"00000000-0000-0000-0000-000000000000"}}
+{
+  "body": {
+    "code": "api.request.argument-type-mismatch",
+    "message": "'not-a-uuid' is not a valid 'siteId' value",
+    "requestId": "00000000-0000-0000-0000-000000000000",
+    "requestPath": "/scrubbed",
+    "statusCode": 400,
+    "statusName": "BAD_REQUEST",
+    "timestamp": "2000-01-01T00:00:00Z"
+  },
+  "case": "malformed-uuid",
+  "httpStatus": 400,
+  "request": "GET /v1/sites/not-a-uuid/devices",
+  "source": "make probe 2026-12-05"
+}

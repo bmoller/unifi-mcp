@@ -89,7 +89,7 @@ the CLI, and the setup command. All user stories depend on this phase.
 ### Error probe (research.md R17)
 
 - [X] T025 Implement `internal/unifi/probe_test.go` behind build tag `probe`: load the normal configuration and secret store, run the seven GET-only cases in research.md R17, scrub `requestId`, `timestamp`, and `requestPath`, and write one fixture per case to `internal/unifi/testdata/errors/` (depends on T008, T010, T023)
-- [ ] T026 Operator checkpoint: the operator runs `make probe` against the console and reviews the fixture diff; then update the classification in `internal/unifi/errors.go`, the expectations in `internal/unifi/errors_test.go`, and the table in `specs/001-unifi-network-mcp/research.md` R9 to match the recorded responses (depends on T025; needs T035 for a configuration)
+- [X] T026 Operator checkpoint: the operator runs `make probe` against the console and reviews the fixture diff; then update the classification in `internal/unifi/errors.go`, the expectations in `internal/unifi/errors_test.go`, and the table in `specs/001-unifi-network-mcp/research.md` R9 to match the recorded responses (depends on T025; needs T035 for a configuration)
 
 ### MCP server frame
 

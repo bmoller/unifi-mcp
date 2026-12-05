@@ -21,7 +21,12 @@ import (
 
 const basePath = "/proxy/network/integration"
 
-// SiteID is the ID of the site in the default fixtures.
+// SiteID is the ID of the site in the default fixtures. It is the ID that the Network application
+// gives the site named "default", and it is the same on every console. Unrelated public reports
+// from different consoles show this value, for example
+// https://github.com/ubiquiti-community/terraform-provider-unifi/issues/771 (UDR Pro) and
+// https://github.com/ruaan-deysel/ha-unifi-insights/issues/140 (Dream Machine Beast). It does not
+// identify an installation. Other sites have IDs that are specific to the console.
 const SiteID = "88f7af54-98f8-306a-a1c7-c9349722b1f6"
 
 //go:embed testdata/*.json

@@ -160,6 +160,10 @@ Each item records a decision, the rationale, and the alternatives that were cons
   | 404 | `not_found`, or `unsupported` when the API version is older than 11.0.104 (see below) |
   | 429, 5xx, body not valid JSON, failed response validation | `controller_error` |
 
+  Confirmed by `make probe` on 2026-12-05 (R17): every recorded error response gets the expected
+  category with no change to this table. The 401 body has a different shape and carries no `code`,
+  so classification by HTTP status is necessary for it.
+
 - **Version check for `unsupported`**: On a 404 from a list endpoint, the client reads
   `GET /v1/info` once, caches `applicationVersion` for the session, and returns `unsupported` when
   the version is older than 11.0.104. The server does not read the version at start-up, so `serve`
@@ -268,8 +272,14 @@ Each item records a decision, the rationale, and the alternatives that were cons
   | Unknown endpoint | `GET /v1/sites/{siteId}/does-not-exist` |
 
 - **Output**: For each case: HTTP status, `statusCode`, `statusName`, `code`, and `message`. The
-  probe replaces `requestId`, `timestamp`, and `requestPath` with fixed values and writes the
-  results to `internal/unifi/testdata/errors/` as fixtures for the error classification tests.
+  probe replaces `requestId`, `timestamp`, `requestPath`, and the site ID with fixed values,
+  replaces list items in a success body with an item count, and writes the results to
+  `internal/unifi/testdata/errors/` as fixtures for the error classification tests.
+- **Result (2026-12-05, Network application on the operator's console)**: All error cases match
+  the categories the client expects. A missing or wrong API key gives HTTP 401 with the body
+  `{"error":{"code":401,"message":"Unauthorized"}}`, not the documented error object.
+  `limit=500` is not an error: the controller caps `limit` at 200 and returns HTTP 200. The
+  tools reject a limit above 200 before they call the controller.
 - **Execution**: The operator runs the probe on a host that can reach the console. The
   development sandbox cannot reach private addresses.
 

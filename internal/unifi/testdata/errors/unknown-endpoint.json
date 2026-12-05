@@ -1,1 +1,14 @@
-{"case":"unknown-endpoint","request":"GET /v1/sites/{siteId}/does-not-exist","source":"hand-written; replace with make probe","httpStatus":404,"body":{"statusCode":404,"statusName":"NOT_FOUND","code":"api.resource.not-found","message":"Not found","timestamp":"2000-01-01T00:00:00Z","requestPath":"/scrubbed","requestId":"00000000-0000-0000-0000-000000000000"}}
+{
+  "body": {
+    "code": "api.request.error",
+    "message": "No endpoint GET /integration/v1/sites/00000000-0000-0000-0000-00000000517e/does-not-exist.",
+    "requestPath": "/scrubbed",
+    "statusCode": 404,
+    "statusName": "NOT_FOUND",
+    "timestamp": "2000-01-01T00:00:00Z"
+  },
+  "case": "unknown-endpoint",
+  "httpStatus": 404,
+  "request": "GET /v1/sites/00000000-0000-0000-0000-00000000517e/does-not-exist",
+  "source": "make probe 2026-12-05"
+}
