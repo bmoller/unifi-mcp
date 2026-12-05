@@ -3,6 +3,7 @@ package unifi
 import (
 	"context"
 	"encoding/json"
+	"net/http"
 	"strings"
 	"testing"
 
@@ -61,5 +62,31 @@ func TestWifiValidation(t *testing.T) {
 		"bad filter mac": `{` + head + `,"securityConfiguration":{"type":"OPEN"},"clientFilteringPolicy":{"action":"ALLOW","macAddressFilter":["x"]}}`,
 	} {
 		t.Run(name, func(t *testing.T) { wantInvalid(t, path, body, get) })
+	}
+}
+
+func TestWifiRadiusNASID(t *testing.T) {
+	id := fakeunifi.WifiID(1)
+	path := fakeunifi.SitePath("wifi", "broadcasts", id)
+	body := func(nasID string) []byte {
+		return []byte(`{"id":"` + id + `","name":"n","type":"STANDARD","enabled":true,"securityConfiguration":{"type":"WPA2_ENTERPRISE","radiusConfiguration":{"profileId":"` + fakeunifi.DefaultNetworkID + `","nasId":` + nasID + `}}}`)
+	}
+	for name, tc := range map[string]struct {
+		nasID, source, value string
+	}{
+		"derived":      {`{"type":"DERIVED","source":"BSSID","value":"ignored"}`, "BSSID", ""},
+		"user defined": {`{"type":"USER_DEFINED","value":"ap-lobby","source":"BSSID"}`, "", "ap-lobby"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			c, s := newTestClient(t)
+			s.JSON(path, http.StatusOK, body(tc.nasID))
+			d, err := c.GetWifiBroadcast(context.Background(), id)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if d.Security.RadiusNASIDSource != tc.source || d.Security.RadiusNASIDValue != tc.value {
+				t.Fatalf("security %+v", d.Security)
+			}
+		})
 	}
 }

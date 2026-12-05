@@ -17,7 +17,7 @@ type Device struct {
 	Name              string   `json:"name"`
 	Model             string   `json:"model"`
 	MACAddress        string   `json:"macAddress"`
-	IPAddress         string   `json:"ipAddress"`
+	IPAddress         string   `json:"ipAddress,omitempty"`
 	State             string   `json:"state"`
 	Supported         bool     `json:"supported"`
 	FirmwareVersion   string   `json:"firmwareVersion,omitempty"`
@@ -38,7 +38,8 @@ func validateDeviceCommon(w *enumWarner, id, name, model string, mac *string, ip
 	if err := normalizeMACField("macAddress", mac, true); err != nil {
 		return err
 	}
-	if err := validateIP("ipAddress", ip, true); err != nil {
+	// The contract marks ipAddress as required, but a device that has not reported in can lack one.
+	if err := validateIP("ipAddress", ip, false); err != nil {
 		return err
 	}
 	if err := validateRequired("state", state); err != nil {
@@ -92,7 +93,7 @@ type DeviceDetail struct {
 	Name              string  `json:"name"`
 	Model             string  `json:"model"`
 	MACAddress        string  `json:"macAddress"`
-	IPAddress         string  `json:"ipAddress"`
+	IPAddress         string  `json:"ipAddress,omitempty"`
 	State             string  `json:"state"`
 	Supported         bool    `json:"supported"`
 	FirmwareVersion   string  `json:"firmwareVersion,omitempty"`

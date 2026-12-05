@@ -30,7 +30,7 @@ Scenarios that the suite must cover:
 | No canary secret value appears in tool output, errors, or debug logs | SC-003, FR-032 |
 | Pin mismatch refused, also for a certificate signed by a trusted test CA; second pin accepted | SC-007, FR-004 |
 | Configuration file with group/other permissions refused | FR-007 |
-| Locked collection, missing item, and missing provider give `configuration` errors | Edge cases |
+| Locked collection, missing item, and missing provider make `serve` exit 1 with a message | Edge cases |
 | Unknown response fields dropped; output unchanged | FR-030a |
 | Name lookup ignores case and matches partial names; MAC lookup ignores separators | FR-011a |
 
@@ -85,8 +85,9 @@ Review the fixture diff before you commit it.
    - "Which VLAN does SSID Y use?"
 8. Spot check 20 items (devices, clients, networks) against the UniFi Network UI (SC-006).
 9. Negative checks:
-   - Lock the secret store, start a new agent session, and call a tool. Expected: a
-     `configuration` error that tells you to unlock the store.
+   - Lock the secret store and start a new agent session. Expected: `serve` exits 1 with a
+     message that tells you to unlock the store (contracts/cli.md, `serve` step 2). The MCP client
+     shows the server as failed.
    - Edit `pins` in the configuration to a wrong value. Expected: a `connection` error that shows
      the expected and presented fingerprints.
    - `chmod 644` the configuration file. Expected: `serve` exits 1 with a permission message.

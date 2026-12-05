@@ -2,6 +2,7 @@ package unifi
 
 import (
 	"context"
+	"net/http"
 	"testing"
 
 	"github.com/bmoller/unifi-mcp/internal/testutil/fakeunifi"
@@ -43,4 +44,26 @@ func TestNetworkValidation(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) { wantInvalid(t, path, body, get) })
 	}
+}
+
+func TestNetworkDHCPRelay(t *testing.T) {
+	id := fakeunifi.DefaultNetworkID
+	path := fakeunifi.SitePath("networks", id)
+	head := `{"id":"` + id + `","name":"n","management":"GATEWAY","enabled":true,"default":false,"vlanId":10,"metadata":{"origin":"USER_DEFINED"},"ipv4Configuration":{"hostIpAddress":"10.0.0.1","prefixLength":24,"dhcpConfiguration":`
+	c, s := newTestClient(t)
+	s.JSON(path, http.StatusOK, []byte(head+`{"mode":"RELAY","dhcpServerIpAddresses":["10.0.9.1","10.0.9.2"]}}}`))
+	d, err := c.GetNetwork(context.Background(), id)
+	if err != nil || d.DHCP == nil || d.DHCP.Mode != "RELAY" || len(d.DHCP.RelayServers) != 2 {
+		t.Fatalf("detail %+v, err %v", d, err)
+	}
+
+	c, s = newTestClient(t)
+	s.JSON(path, http.StatusOK, []byte(head+`{"mode":"SERVER","dhcpServerIpAddresses":["10.0.9.1"]}}}`))
+	d, err = c.GetNetwork(context.Background(), id)
+	if err != nil || d.DHCP == nil || d.DHCP.RelayServers != nil {
+		t.Fatalf("server mode shows relay servers: %+v, err %v", d, err)
+	}
+
+	wantInvalid(t, path, head+`{"mode":"RELAY","dhcpServerIpAddresses":["relay"]}}}`,
+		func(c *Client) error { _, err := c.GetNetwork(context.Background(), id); return err })
 }

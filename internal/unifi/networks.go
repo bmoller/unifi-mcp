@@ -50,6 +50,7 @@ type networkWire struct {
 			LeaseTimeSeconds *int     `json:"leaseTimeSeconds"`
 			DNSServers       []string `json:"dnsServerIpAddressesOverride"`
 			DomainName       string   `json:"domainName"`
+			RelayServers     []string `json:"dhcpServerIpAddresses"`
 		} `json:"dhcpConfiguration"`
 	} `json:"ipv4Configuration"`
 }
@@ -99,6 +100,11 @@ func (n *networkWire) validate(w *enumWarner) error {
 			return err
 		}
 	}
+	for _, s := range d.RelayServers {
+		if err := validateIP("dhcp.dhcpServerIpAddresses", s, true); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -110,7 +116,7 @@ func (n networkWire) overview() Network {
 }
 
 // DHCP is the IPv4 DHCP configuration of a network. The range, lease time, DNS servers, and
-// domain name apply only to mode SERVER.
+// domain name apply only to mode SERVER. RelayServers applies only to mode RELAY.
 type DHCP struct {
 	Mode             string   `json:"mode"`
 	RangeStart       string   `json:"rangeStart,omitempty"`
@@ -118,6 +124,7 @@ type DHCP struct {
 	LeaseTimeSeconds *int     `json:"leaseTimeSeconds,omitempty"`
 	DNSServers       []string `json:"dnsServers,omitempty"`
 	DomainName       string   `json:"domainName,omitempty"`
+	RelayServers     []string `json:"relayServers,omitempty"`
 }
 
 // NetworkDetail is one network with detail fields (data-model.md § 2.6).
@@ -155,6 +162,9 @@ func (n networkWire) detail() NetworkDetail {
 			out.DHCP.LeaseTimeSeconds = d.LeaseTimeSeconds
 			out.DHCP.DNSServers = d.DNSServers
 			out.DHCP.DomainName = d.DomainName
+		}
+		if d.Mode == "RELAY" {
+			out.DHCP.RelayServers = d.RelayServers
 		}
 	}
 	return out

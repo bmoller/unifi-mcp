@@ -42,7 +42,9 @@ type wifiSecurityWire struct {
 	RadiusConfiguration *struct {
 		ProfileID string `json:"profileId"`
 		NASID     struct {
-			Type string `json:"type"`
+			Type   string `json:"type"`
+			Source string `json:"source"`
+			Value  string `json:"value"`
 		} `json:"nasId"`
 		MACAuthenticationConfiguration *struct {
 			MACAddressFormat string `json:"macAddressFormat"`
@@ -117,6 +119,11 @@ func (b *wifiWire) validate(w *enumWarner) error {
 		if err := validateUUID("radiusConfiguration.profileId", r.ProfileID); err != nil {
 			return err
 		}
+		w.check("wifi.radiusConfiguration.nasId.type", r.NASID.Type, "DERIVED", "USER_DEFINED")
+		if r.NASID.Type == "DERIVED" {
+			w.check("wifi.radiusConfiguration.nasId.source", r.NASID.Source,
+				"DEVICE_MAC_ADDRESS", "DEVICE_NAME", "SITE_NAME", "BSSID")
+		}
 	}
 	if f := b.ClientFilteringPolicy; f != nil {
 		w.check("wifi.clientFilteringPolicy.action", f.Action, "ALLOW", "BLOCK")
@@ -190,6 +197,8 @@ type WifiSecurity struct {
 	Encryption                string            `json:"encryption,omitempty"`
 	RadiusProfileID           string            `json:"radiusProfileId,omitempty"`
 	RadiusNASIDType           string            `json:"radiusNasIdType,omitempty"`
+	RadiusNASIDSource         string            `json:"radiusNasIdSource,omitempty"`
+	RadiusNASIDValue          string            `json:"radiusNasIdValue,omitempty"`
 	RadiusMACAddressFormat    string            `json:"radiusMacAddressFormat,omitempty"`
 }
 
@@ -236,6 +245,12 @@ func (b wifiWire) detail() WifiBroadcastDetail {
 	}
 	if r := s.RadiusConfiguration; r != nil {
 		out.Security.RadiusProfileID, out.Security.RadiusNASIDType = r.ProfileID, r.NASID.Type
+		switch r.NASID.Type {
+		case "DERIVED":
+			out.Security.RadiusNASIDSource = r.NASID.Source
+		case "USER_DEFINED":
+			out.Security.RadiusNASIDValue = r.NASID.Value
+		}
 		if r.MACAuthenticationConfiguration != nil {
 			out.Security.RadiusMACAddressFormat = r.MACAuthenticationConfiguration.MACAddressFormat
 		}

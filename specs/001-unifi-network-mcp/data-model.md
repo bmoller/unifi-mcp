@@ -55,9 +55,9 @@ States that the server reports:
 
 | State | Server behavior |
 |---|---|
-| No provider on the session bus | `configuration` error: start a Secret Service provider. |
-| Collection locked | `configuration` error: unlock the secret store. |
-| No item for `host` | `configuration` error: run `unifi-mcp setup`. |
+| No provider on the session bus | `serve` exits 1: start a Secret Service provider. |
+| Collection locked | `serve` exits 1: unlock the secret store. |
+| No item for `host` | `serve` exits 1: run `unifi-mcp setup`. |
 | Item found | The server reads the key once at start and keeps it in memory. |
 
 ## 2. Controller data (tool output)
@@ -83,7 +83,7 @@ Source: `GET /v1/sites/{siteId}/devices` (overview) and `/devices/{deviceId}` (d
 | `name` | string | `name` | required |
 | `model` | string | `model` | required |
 | `macAddress` | string | `macAddress` | MAC, required |
-| `ipAddress` | string | `ipAddress` | IP, required |
+| `ipAddress` | string | `ipAddress` | IP, optional. The contract marks it as required, but a device that has not reported in can lack one. |
 | `state` | string | `state` | enum (ONLINE, OFFLINE, PENDING_ADOPTION, UPDATING, …) |
 | `supported` | boolean | `supported` | required |
 | `firmwareVersion` | string | `firmwareVersion` | optional |
@@ -155,7 +155,7 @@ List source: `/networks` (overview). Detail source: `/networks/{networkId}`.
 | `id`, `name` | string | same | required |
 | `management` | string | `management` | GATEWAY, SWITCH, UNMANAGED |
 | `enabled`, `default` | boolean | same | required |
-| `vlanId` | integer | `vlanId` | 1–4094 |
+| `vlanId` | integer | `vlanId` | 1–4094 (802.1Q range; the contract maximum of 4009 is treated as a documentation error) |
 | `origin` | string | `metadata.origin` | |
 | `zoneId` | string | `zoneId` | detail, gateway-managed only |
 | `isolationEnabled`, `internetAccessEnabled` | boolean | same | detail, gateway-managed only |
@@ -166,6 +166,7 @@ List source: `/networks` (overview). Detail source: `/networks/{networkId}`.
 | `dhcp.leaseTimeSeconds` | integer | same | SERVER only |
 | `dhcp.dnsServers` | array of string | `…dnsServerIpAddressesOverride` | SERVER only |
 | `dhcp.domainName` | string | same | SERVER only |
+| `dhcp.relayServers` | array of string | `…dhcpServerIpAddresses` | RELAY only; IP |
 
 ### 2.7 Wi-Fi broadcast (SSID)
 
@@ -198,6 +199,8 @@ Detail-only fields (`get_wifi_broadcast`):
 | `security.saeConfiguration` | object | WPA3 personal variants; fields as declared in the contract |
 | `security.encryption` | string | OPEN only |
 | `security.radiusProfileId`, `security.radiusNasIdType`, `security.radiusMacAddressFormat` | string | `securityConfiguration.radiusConfiguration.*` |
+| `security.radiusNasIdSource` | string | `…radiusConfiguration.nasId.source`, DERIVED only |
+| `security.radiusNasIdValue` | string | `…radiusConfiguration.nasId.value`, USER_DEFINED only |
 | `bandSteeringEnabled`, `bssTransitionEnabled`, `mloEnabled`, `arpProxyEnabled`, `advertiseDeviceName`, `uapsdEnabled`, `multicastToUnicastConversionEnabled` | boolean | same names (STANDARD only where the contract says so) |
 | `multicastFilterAction` | string | `multicastFilteringPolicy.action` |
 | `mdnsProxyMode` | string | `mdnsProxyConfiguration.mode` |
@@ -222,7 +225,7 @@ these nested fields too.
 
 | Entity | Fields |
 |---|---|
-| ACL rule | `id`, `type`, `name`, `description`, `enabled`, `action` (ALLOW or BLOCK), `index`, `sourceFilter`, `destinationFilter`, `enforcingDeviceIds[]`, `origin` |
+| ACL rule | `id`, `type`, `name`, `description`, `enabled`, `action` (ALLOW or BLOCK), `index`, `sourceFilter`, `destinationFilter`, `enforcingDeviceIds[]`, `protocols[]` (from `protocolFilter`, TCP or UDP; IPV4 only; absent means all protocols), `networkId` (from `networkIdFilter`; MAC only), `origin` |
 | ACL order | `orderedAclRuleIds[]` |
 
 `sourceFilter` and `destinationFilter` follow the same rule as firewall traffic filters.

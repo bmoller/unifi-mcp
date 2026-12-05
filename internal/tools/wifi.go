@@ -21,7 +21,7 @@ func registerWifi(s *mcp.Server, d *Deps) {
 
 	addTool(s, "get_wifi_broadcast",
 		"Get one Wi-Fi broadcast by ID with the list fields plus hidden-name, client isolation, MAC "+
-			"filter, security settings (PMF, fast roaming, rekey interval, SAE, RADIUS profile "+
+			"filter, security settings (PMF, fast roaming, rekey interval, SAE, RADIUS profile and NAS ID "+
 			"reference), roaming and multicast options, basic data rates, and blackout schedule. "+
 			"Passphrases and preshared keys are never returned. Does not change the network.",
 		inputSchema[wifiIDArgs](),

@@ -2,6 +2,7 @@ package unifi
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/bmoller/unifi-mcp/internal/testutil/fakeunifi"
@@ -50,4 +51,24 @@ func TestACLValidation(t *testing.T) {
 	if err != nil || o.OrderedACLRuleIDs == nil {
 		t.Fatalf("empty order %+v, err %v", o, err)
 	}
+}
+
+func TestACLProtocolsAndNetwork(t *testing.T) {
+	c, s := newTestClient(t)
+	ip := `{"type":"IPV4","id":"` + fakeunifi.SwitchNetworkID + `","name":"ip","action":"ALLOW","index":0,"protocolFilter":["TCP","UDP"],"metadata":{"origin":"USER_DEFINED"}}`
+	mac := `{"type":"MAC","id":"` + fakeunifi.DefaultNetworkID + `","name":"mac","action":"BLOCK","index":1,"networkIdFilter":"` + fakeunifi.SwitchNetworkID + `","metadata":{"origin":"USER_DEFINED"}}`
+	s.ListItems(fakeunifi.SitePath("acl-rules"), []json.RawMessage{json.RawMessage(ip), json.RawMessage(mac)})
+	p, err := c.ListACLRules(context.Background(), page)
+	if err != nil || len(p.Data) != 2 {
+		t.Fatalf("page %+v, err %v", p, err)
+	}
+	if got := p.Data[0]; len(got.Protocols) != 2 || got.Protocols[0] != "TCP" || got.NetworkID != "" {
+		t.Fatalf("IPV4 rule %+v", got)
+	}
+	if got := p.Data[1]; got.Protocols != nil || got.NetworkID != fakeunifi.SwitchNetworkID {
+		t.Fatalf("MAC rule %+v", got)
+	}
+	wantInvalidItem(t, fakeunifi.SitePath("acl-rules"),
+		`{"type":"MAC","id":"`+fakeunifi.DefaultNetworkID+`","name":"m","action":"BLOCK","networkIdFilter":"x"}`,
+		func(c *Client) error { _, err := c.ListACLRules(context.Background(), page); return err })
 }

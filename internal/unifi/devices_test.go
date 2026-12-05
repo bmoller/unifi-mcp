@@ -185,3 +185,29 @@ func TestUnknownEnumWarnsOnce(t *testing.T) {
 		t.Fatalf("no feature warning: %s", logs.String())
 	}
 }
+
+// TestDeviceWithoutIP checks that a device that has not reported an IP address is still listed.
+func TestDeviceWithoutIP(t *testing.T) {
+	item := map[string]any{
+		"id": fakeunifi.SwitchID, "macAddress": "f4:e2:c6:00:00:02", "name": "n", "model": "m",
+		"state": "OFFLINE", "supported": true, "firmwareUpdatable": false, "features": []string{},
+		"interfaces": map[string]any{},
+	}
+	b, _ := json.Marshal(item)
+
+	c, s := newTestClient(t)
+	s.ListItems(fakeunifi.SitePath("devices"), []json.RawMessage{b})
+	p, err := c.ListDevices(context.Background(), page)
+	if err != nil || len(p.Data) != 1 || p.Data[0].IPAddress != "" {
+		t.Fatalf("page %+v, err %v", p, err)
+	}
+	if out, _ := json.Marshal(p.Data[0]); strings.Contains(string(out), "ipAddress") {
+		t.Fatalf("empty ipAddress is in output: %s", out)
+	}
+
+	c, s = newTestClient(t)
+	s.JSON(fakeunifi.SitePath("devices", fakeunifi.SwitchID), http.StatusOK, b)
+	if _, err := c.GetDevice(context.Background(), fakeunifi.SwitchID); err != nil {
+		t.Fatal(err)
+	}
+}

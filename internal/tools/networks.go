@@ -21,7 +21,7 @@ func registerNetworks(s *mcp.Server, d *Deps) {
 	addTool(s, "get_network",
 		"Get one network by ID with the list fields plus firewall zone ID, isolation and internet "+
 			"access flags, gateway IP address, subnet, and IPv4 DHCP settings (mode SERVER with range, "+
-			"lease time, DNS servers, and domain name; or mode RELAY). subnet is derived by this "+
+			"lease time, DNS servers, and domain name; or mode RELAY with relay server addresses). subnet is derived by this "+
 			"server from the gateway IP address and prefix length. Does not change the network.",
 		inputSchema[networkIDArgs](),
 		func(ctx context.Context, in networkIDArgs) (unifi.NetworkDetail, error) {

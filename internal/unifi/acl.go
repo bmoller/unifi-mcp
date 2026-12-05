@@ -63,6 +63,8 @@ type ACLRule struct {
 	SourceFilter       *ACLEndpointFilter `json:"sourceFilter,omitempty"`
 	DestinationFilter  *ACLEndpointFilter `json:"destinationFilter,omitempty"`
 	EnforcingDeviceIDs []string           `json:"enforcingDeviceIds,omitempty"`
+	Protocols          []string           `json:"protocols,omitempty"`
+	NetworkID          string             `json:"networkId,omitempty"`
 	Origin             string             `json:"origin,omitempty"`
 }
 
@@ -79,7 +81,9 @@ type aclRuleWire struct {
 	EnforcingDeviceFilter *struct {
 		DeviceIDs []string `json:"deviceIds"`
 	} `json:"enforcingDeviceFilter"`
-	Metadata entityMetadata `json:"metadata"`
+	ProtocolFilter  []string       `json:"protocolFilter"`
+	NetworkIDFilter string         `json:"networkIdFilter"`
+	Metadata        entityMetadata `json:"metadata"`
 
 	// out is set by validate, which runs before conversion.
 	out ACLRule
@@ -109,9 +113,16 @@ func (r *aclRuleWire) validate(w *enumWarner) error {
 	if err != nil {
 		return err
 	}
+	for _, p := range r.ProtocolFilter {
+		w.check("aclRule.protocolFilter", p, "TCP", "UDP")
+	}
+	if err := validateOptionalUUID("networkIdFilter", r.NetworkIDFilter); err != nil {
+		return err
+	}
 	r.out = ACLRule{
 		ID: r.ID, Type: r.Type, Name: r.Name, Description: r.Description, Enabled: r.Enabled,
-		Action: r.Action, Index: r.Index, SourceFilter: src, DestinationFilter: dst, Origin: r.Metadata.Origin,
+		Action: r.Action, Index: r.Index, SourceFilter: src, DestinationFilter: dst,
+		Protocols: r.ProtocolFilter, NetworkID: r.NetworkIDFilter, Origin: r.Metadata.Origin,
 	}
 	if r.EnforcingDeviceFilter != nil {
 		if err := validateUUIDs("enforcingDeviceFilter.deviceIds", r.EnforcingDeviceFilter.DeviceIDs); err != nil {
