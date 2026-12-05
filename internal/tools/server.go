@@ -34,4 +34,11 @@ func registerAll(s *mcp.Server, d *Deps) {
 	registerSummary(s, d)
 	registerDevices(s, d)
 	registerClients(s, d)
+	registerNetworks(s, d)
+	registerWifi(s, d)
+	registerFirewall(s, d)
+	registerACL(s, d)
+	registerDNS(s, d)
+	registerVPN(s, d)
+	registerWANs(s, d)
 }

@@ -1,6 +1,7 @@
 package unifi
 
 import (
+	"encoding/json"
 	"errors"
 	"net/http"
 	"testing"
@@ -26,3 +27,33 @@ func category(t *testing.T, err error) Category {
 	}
 	return e.Category
 }
+
+// wantInvalid serves body at path and requires that call fails with CategoryControllerError.
+func wantInvalid(t *testing.T, path, body string, call func(*Client) error) {
+	t.Helper()
+	c, s := newTestClient(t)
+	s.JSON(path, http.StatusOK, []byte(body))
+	if got := category(t, call(c)); got != CategoryControllerError {
+		t.Fatalf("category %s for %s", got, body)
+	}
+}
+
+// wantInvalidItem serves item as the only element of the list at path and requires that call
+// fails with CategoryControllerError.
+func wantInvalidItem(t *testing.T, path, item string, call func(*Client) error) {
+	t.Helper()
+	c, s := newTestClient(t)
+	s.ListItems(path, []json.RawMessage{json.RawMessage(item)})
+	if got := category(t, call(c)); got != CategoryControllerError {
+		t.Fatalf("category %s for %s", got, item)
+	}
+}
+
+func newConfigurationClient(t *testing.T) *Client {
+	t.Helper()
+	c, s := newTestClient(t)
+	s.InstallConfiguration()
+	return c
+}
+
+var page = ListOptions{Limit: 50}

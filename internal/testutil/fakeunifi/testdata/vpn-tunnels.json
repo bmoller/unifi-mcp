@@ -1,0 +1,20 @@
+[
+ {
+  "type": "IPSEC",
+  "id": "71000000-0000-4000-8000-000000000001",
+  "name": "Office",
+  "metadata": {
+   "origin": "USER_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "type": "WIREGUARD",
+  "id": "71000000-0000-4000-8000-000000000002",
+  "name": "Cabin",
+  "metadata": {
+   "origin": "DERIVED",
+   "source": "SITE_MAGIC"
+  }
+ }
+]

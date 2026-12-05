@@ -1,0 +1,32 @@
+[
+ {
+  "id": "30000000-0000-4000-8000-000000000001",
+  "name": "Internal",
+  "networkIds": [
+   "10000000-0000-4000-8000-000000000001",
+   "10000000-0000-4000-8000-000000000003"
+  ],
+  "metadata": {
+   "origin": "SYSTEM_DEFINED"
+  },
+  "unknownField": "CANARY-UNKNOWN-91bd"
+ },
+ {
+  "id": "30000000-0000-4000-8000-000000000002",
+  "name": "IoT",
+  "networkIds": [
+   "10000000-0000-4000-8000-000000000002"
+  ],
+  "metadata": {
+   "origin": "USER_DEFINED"
+  }
+ },
+ {
+  "id": "30000000-0000-4000-8000-000000000003",
+  "name": "External",
+  "networkIds": [],
+  "metadata": {
+   "origin": "SYSTEM_DEFINED"
+  }
+ }
+]

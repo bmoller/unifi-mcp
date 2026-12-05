@@ -211,3 +211,18 @@ func validationErrors(next mcp.MethodHandler) mcp.MethodHandler {
 		return r, nil
 	}
 }
+
+// addListTool registers a list tool that takes only the paging arguments.
+func addListTool[T any](s *mcp.Server, name, description string, list func(context.Context, unifi.ListOptions) (unifi.Page[T], error)) {
+	addTool(s, name, description, inputSchema[PageArgs](),
+		func(ctx context.Context, in PageArgs) (unifi.Page[T], error) {
+			o, err := in.options()
+			if err != nil {
+				return unifi.Page[T]{}, err
+			}
+			return list(ctx, o)
+		})
+}
+
+// pagingNote is appended to the description of every list tool.
+const pagingNote = " Paged with offset (default 0) and limit (default 50, maximum 200). Does not change the network."

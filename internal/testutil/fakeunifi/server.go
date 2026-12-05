@@ -166,15 +166,29 @@ func (s *Server) ListItems(path string, items []json.RawMessage) {
 	})
 }
 
-var eqFilter = regexp.MustCompile(`^([A-Za-z0-9.]+)\.eq\('((?:[^']|'')*)'\)$`)
+var eqFilter = regexp.MustCompile(`^([A-Za-z0-9.]+)\.eq\((?:'((?:[^']|'')*)'|([0-9a-fA-F-]{36}))\)$`)
 
+// filterItems supports property.eq('string'), property.eq(uuid), and and(expr, expr, ...).
 func filterItems(items []json.RawMessage, f string) ([]json.RawMessage, error) {
+	if inner, ok := strings.CutPrefix(f, "and("); ok && strings.HasSuffix(inner, ")") {
+		out := items
+		for _, part := range strings.Split(strings.TrimSuffix(inner, ")"), ", ") {
+			var err error
+			if out, err = filterItems(out, part); err != nil {
+				return nil, err
+			}
+		}
+		return out, nil
+	}
 	m := eqFilter.FindStringSubmatch(f)
 	if m == nil {
 		return nil, fmt.Errorf("unsupported filter %q", f)
 	}
 	prop, want := strings.Split(m[1], "."), strings.ReplaceAll(m[2], "''", "'")
-	var out []json.RawMessage
+	if m[3] != "" {
+		want = m[3]
+	}
+	out := []json.RawMessage{}
 	for _, raw := range items {
 		var v any
 		_ = json.Unmarshal(raw, &v)
