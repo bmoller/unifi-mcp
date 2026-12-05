@@ -3,6 +3,7 @@ package main
 import (
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"strings"
 	"testing"
 )
@@ -38,7 +39,7 @@ func TestVersion(t *testing.T) {
 			t.Fatalf("%v: exit %d", args, code)
 		}
 		out := ta.out.String()
-		if !strings.Contains(out, "unifi-mcp "+version) || !strings.Contains(out, runtime.Version()) || !strings.Contains(out, "11.0.104") {
+		if !strings.Contains(out, "unifi-mcp "+programVersion()) || !strings.Contains(out, runtime.Version()) || !strings.Contains(out, "11.0.104") {
 			t.Fatalf("%v: %q", args, out)
 		}
 	}
@@ -80,5 +81,29 @@ func TestConfigDirectoryUnavailable(t *testing.T) {
 	ta := newTestApp("")
 	if code := ta.run([]string{"serve"}); code != exitFailure {
 		t.Fatalf("exit %d", code)
+	}
+}
+
+func TestResolveVersion(t *testing.T) {
+	tagged := &debug.BuildInfo{Main: debug.Module{Version: "v1.2.3"}}
+	devel := &debug.BuildInfo{Main: debug.Module{Version: "(devel)"}}
+	cases := map[string]struct {
+		override string
+		info     *debug.BuildInfo
+		ok       bool
+		want     string
+	}{
+		"override wins":        {"v9.9.9", tagged, true, "v9.9.9"},
+		"module version":       {"", tagged, true, "v1.2.3"},
+		"devel build":          {"", devel, true, "dev"},
+		"empty module version": {"", &debug.BuildInfo{}, true, "dev"},
+		"no build info":        {"", nil, false, "dev"},
+	}
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			if got := resolveVersion(c.override, c.info, c.ok); got != c.want {
+				t.Fatalf("got %q, want %q", got, c.want)
+			}
+		})
 	}
 }

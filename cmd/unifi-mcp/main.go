@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"runtime"
+	"runtime/debug"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	flag "github.com/spf13/pflag"
@@ -20,8 +21,27 @@ import (
 	"github.com/bmoller/unifi-mcp/internal/unifi"
 )
 
-// version is set at build time with -ldflags "-X main.version=...".
-var version = "dev"
+// version overrides the module version from the build information when it is set at build
+// time with -ldflags "-X main.version=...".
+var version = ""
+
+// programVersion returns the program version. The order of precedence is: the -ldflags
+// value, the module version that the go command records (a tag for "go install ...@v1.2.3",
+// a tag or pseudo-version for a build in a Git checkout), and "dev".
+func programVersion() string {
+	info, ok := debug.ReadBuildInfo()
+	return resolveVersion(version, info, ok)
+}
+
+func resolveVersion(override string, info *debug.BuildInfo, ok bool) string {
+	if override != "" {
+		return override
+	}
+	if ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return "dev"
+}
 
 const (
 	exitOK      = 0
@@ -142,7 +162,7 @@ func (a *app) usageError(err error) int {
 
 func (a *app) printVersion() {
 	_, _ = fmt.Fprintf(a.stdout, "unifi-mcp %s\nGo %s\nUniFi Network API %s or later\n",
-		version, runtime.Version(), unifi.MinimumVersion)
+		programVersion(), runtime.Version(), unifi.MinimumVersion)
 }
 
 const versionUsage = `Usage: unifi-mcp version

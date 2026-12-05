@@ -82,7 +82,7 @@ func (a *app) serve(configPath string, args []string) int {
 		return exitFailure
 	}
 	client := unifi.New(hc, cfg.Host, cfg.SiteID, logger)
-	srv := tools.NewServer(tools.Deps{Client: client, SiteName: cfg.SiteName, Logger: logger}, version)
+	srv := tools.NewServer(tools.Deps{Client: client, SiteName: cfg.SiteName, Logger: logger}, programVersion())
 
 	logger.Info("serving", "host", cfg.Host, "site", cfg.SiteName)
 	if err := srv.Run(ctx, a.transport()); err != nil && !errors.Is(err, context.Canceled) && !errors.Is(err, io.EOF) {

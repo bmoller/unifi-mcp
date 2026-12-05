@@ -28,6 +28,11 @@ flag, or file for the key.
 make build        # writes bin/unifi-mcp
 ```
 
+`unifi-mcp --version` shows the version that the go command records from Git: the tag for a build
+of a tagged commit or for `go install github.com/bmoller/unifi-mcp/cmd/unifi-mcp@<tag>`, and a
+pseudo-version for other builds. To set a different value, build with
+`-ldflags "-X main.version=<value>"`.
+
 ## Set up
 
 ```bash
